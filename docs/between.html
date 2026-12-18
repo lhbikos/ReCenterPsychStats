@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>Chapter 8 Factorial (Between-Subjects) ANOVA | ReCentering Psych Stats</title>
   <meta name="description" content="Chapter 8 Factorial (Between-Subjects) ANOVA | ReCentering Psych Stats is an open education resource for teaching statistics with the open-source program, R, in a socially and culturally responsive manner. The series provides workflows and worked examples in R and each statistic is accompanied by an example APA style presentation of results. A core focus of the ReCentering series is simulated data from published articles that focus on issues of social justice and are, themselves, conducted in a socially responsive manner." />
-  <meta name="generator" content="bookdown 0.39 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.42 and GitBook 2.6.7" />
 
   <meta property="og:title" content="Chapter 8 Factorial (Between-Subjects) ANOVA | ReCentering Psych Stats" />
   <meta property="og:type" content="book" />
@@ -54,8 +54,9 @@
 
 
 <style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -165,6 +166,7 @@ div.csl-indent {
 <li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>BOOK COVER</a></li>
 <li class="chapter" data-level="" data-path="preface.html"><a href="preface.html"><i class="fa fa-check"></i>PREFACE</a>
 <ul>
+<li class="chapter" data-level="" data-path="preface.html"><a href="preface.html#ai-disclosure-statement"><i class="fa fa-check"></i>AI Disclosure Statement</a></li>
 <li class="chapter" data-level="" data-path="preface.html"><a href="preface.html#copyright-with-open-access"><i class="fa fa-check"></i>Copyright with Open Access</a></li>
 </ul></li>
 <li class="chapter" data-level="" data-path="acknowledgements.html"><a href="acknowledgements.html"><i class="fa fa-check"></i>ACKNOWLEDGEMENTS</a></li>
@@ -1196,7 +1198,7 @@ In our case:</p>
 <p>As in the lesson for one-way ANOVA, we can use the information in this source table to determine if we have statistically significance in the model. There is enough information in the source table to be able to calculate all the elements. The formulas in the table provide some hints. Before scrolling onto the answers, try to complete it yourself.</p>
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th align="left">Summary ANOVA for Negative Reaction</th>
 </tr>
 </thead>
@@ -1213,7 +1215,7 @@ In our case:</p>
 <col width="13%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th align="left">Source</th>
 <th align="left">SS</th>
 <th align="left">df</th>
@@ -1223,7 +1225,7 @@ In our case:</p>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td align="left">Model</td>
 <td align="left"></td>
 <td align="left"><span class="math inline">\(k-1\)</span></td>
@@ -1231,7 +1233,7 @@ In our case:</p>
 <td align="left"></td>
 <td align="left"></td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">a</td>
 <td align="left"></td>
 <td align="left"><span class="math inline">\(k_{a}-1\)</span></td>
@@ -1239,7 +1241,7 @@ In our case:</p>
 <td align="left"></td>
 <td align="left"></td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">b</td>
 <td align="left"></td>
 <td align="left"><span class="math inline">\(k_{b}-1\)</span></td>
@@ -1247,7 +1249,7 @@ In our case:</p>
 <td align="left"></td>
 <td align="left"></td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">aXb</td>
 <td align="left"></td>
 <td align="left"><span class="math inline">\((df_{a})(df_{b})\)</span></td>
@@ -1255,7 +1257,7 @@ In our case:</p>
 <td align="left"></td>
 <td align="left"></td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">Residual</td>
 <td align="left"></td>
 <td align="left"><span class="math inline">\(n-k\)</span></td>
@@ -1263,7 +1265,7 @@ In our case:</p>
 <td align="left"></td>
 <td align="left"></td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">Total</td>
 <td align="left"></td>
 <td align="left"></td>
@@ -1305,7 +1307,7 @@ In our case:</p>
 <p>When the <span class="math inline">\(F\)</span> value exceeds the <span class="math inline">\(F_{CV}\)</span>, the effect is statistically significant.</p>
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th align="left">Summary ANOVA for Negative Reaction</th>
 </tr>
 </thead>
@@ -1322,7 +1324,7 @@ In our case:</p>
 <col width="13%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th align="left">Source</th>
 <th align="left">SS</th>
 <th align="left">df</th>
@@ -1332,7 +1334,7 @@ In our case:</p>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td align="left">Model</td>
 <td align="left">35.415</td>
 <td align="left">5</td>
@@ -1340,7 +1342,7 @@ In our case:</p>
 <td align="left">9.381</td>
 <td align="left">2.301</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">a</td>
 <td align="left">12.243</td>
 <td align="left">2</td>
@@ -1348,7 +1350,7 @@ In our case:</p>
 <td align="left">8.109</td>
 <td align="left">3.083</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">b</td>
 <td align="left">14.575</td>
 <td align="left">1</td>
@@ -1356,7 +1358,7 @@ In our case:</p>
 <td align="left">19.305</td>
 <td align="left">3.932</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">aXb</td>
 <td align="left">8.597</td>
 <td align="left">2</td>
@@ -1364,7 +1366,7 @@ In our case:</p>
 <td align="left">5.694</td>
 <td align="left">3.083</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">Residual</td>
 <td align="left">79.321</td>
 <td align="left">105</td>
@@ -1372,7 +1374,7 @@ In our case:</p>
 <td align="left"></td>
 <td align="left"></td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">Total</td>
 <td align="left">114.775</td>
 <td align="left"></td>
@@ -2240,59 +2242,59 @@ Helpful resources are found here:</p>
 <col width="19%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th align="left">Assignment Component</th>
 <th align="center">Points Possible</th>
 <th align="center">Points Earned</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td align="left">1. Narrate the research vignette, describing the IV and DV. Minimally, the data should allow the analysis of a 2 x 3 (or 3 X 2) design. At least one of the problems you work should have a significant interaction effect so that follow-up is required.</td>
 <td align="center">5</td>
 <td align="center">_____</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">2. Simulate (or import) and format data.</td>
 <td align="center">5</td>
 <td align="center">_____</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">3. Evaluate statistical assumptions.</td>
 <td align="center">5</td>
 <td align="center">_____</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">4. Conduct omnibus ANOVA (w effect size).</td>
 <td align="center">5</td>
 <td align="center">_____</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">5. Conduct one set of follow-up tests; narrate your choice.</td>
 <td align="center">5</td>
 <td align="center">_____</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">6. Describe approach for managing Type I error.</td>
 <td align="center">5</td>
 <td align="center">_____</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">7. APA style results with table(s) and figure.</td>
 <td align="center">5</td>
 <td align="center">_____</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">8. Conduct power analyses to determine the power of the current study and a recommended sample size.</td>
 <td align="center">5</td>
 <td align="center">_____</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">9. Explanation to grader.</td>
 <td align="center">5</td>
 <td align="center">_____</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left"><strong>Totals</strong></td>
 <td align="center">45</td>
 <td align="center">_____</td>
@@ -2306,54 +2308,54 @@ Helpful resources are found here:</p>
 <col width="20%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th align="left">Hand Calculations</th>
 <th align="center">Points Possible</th>
 <th align="left">Points Earned</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td align="left">1. Calculate sums of squares total (SST) for the omnibus ANOVA. Steps in this calculation must include calculating a grand mean and creating variables representing the mean deviation and mean deviation squared.</td>
 <td align="center">4</td>
 <td align="left">_____</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">2. Calculate the sums of squares for the model (SSM) for the omnibus ANOVA. A necessary step in this equation is to calculate group means for all combinations of the levels in the factorial design.</td>
 <td align="center">4</td>
 <td align="left">_____</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">3. Calculate the sums of squares residual (SSR) for the omnibus ANOVA. A necessary step in this equation is to calculate the variance for each group.</td>
 <td align="center">4</td>
 <td align="left">_____</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">4. Calculate sums of squares model (SSM) for each of the factors in the model.</td>
 <td align="center">4</td>
 <td align="left">_____</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">5. Create a source table that includes the sums of squares, degrees of freedom, mean squares, <em>F</em> values, and <em>F</em> critical values</td>
 <td align="center">8</td>
 <td align="left">_____</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">6. Are the <em>F</em>-tests for the main and interaction effects statistically significant? Why or why not?</td>
 <td align="center">2</td>
 <td align="left">_____</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">7. Calculate and interpret the <span class="math inline">\(\eta^2\)</span> effect sizes for the main and interaction effects.</td>
 <td align="center">4</td>
 <td align="left">_____</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">8. Assemble the results into their statistical strings.</td>
 <td align="center">4</td>
 <td align="left">_____</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left"><strong>Totals</strong></td>
 <td align="center">34</td>
 <td align="left">_____</td>
@@ -2797,7 +2799,7 @@ The histogram does look somewhat different (negatively skewed) from a normal dis
 <p>It is easiest for me when I put these in a table.</p>
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th align="left">Summary ANOVA for TradPed as a Function of Dept &amp; Stage</th>
 </tr>
 </thead>
@@ -2814,7 +2816,7 @@ The histogram does look somewhat different (negatively skewed) from a normal dis
 <col width="13%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th align="left">Source</th>
 <th align="left">SS</th>
 <th align="left">df</th>
@@ -2824,7 +2826,7 @@ The histogram does look somewhat different (negatively skewed) from a normal dis
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td align="left">Model</td>
 <td align="left">21.916</td>
 <td align="left">5</td>
@@ -2832,7 +2834,7 @@ The histogram does look somewhat different (negatively skewed) from a normal dis
 <td align="left">7.596</td>
 <td align="left">2.300</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">a:Dept</td>
 <td align="left">4.647</td>
 <td align="left">1</td>
@@ -2840,7 +2842,7 @@ The histogram does look somewhat different (negatively skewed) from a normal dis
 <td align="left">8.054</td>
 <td align="left">3.931</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">b:Stage</td>
 <td align="left">9.818</td>
 <td align="left">2</td>
@@ -2848,7 +2850,7 @@ The histogram does look somewhat different (negatively skewed) from a normal dis
 <td align="left">8.508</td>
 <td align="left">3.082</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">aXb</td>
 <td align="left">7.451</td>
 <td align="left">2</td>
@@ -2856,7 +2858,7 @@ The histogram does look somewhat different (negatively skewed) from a normal dis
 <td align="left">6.458</td>
 <td align="left">3.082</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">Residual</td>
 <td align="left">61.138</td>
 <td align="left">106</td>
@@ -2864,7 +2866,7 @@ The histogram does look somewhat different (negatively skewed) from a normal dis
 <td align="left"></td>
 <td align="left"></td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">Total</td>
 <td align="left">83.033</td>
 <td align="left"></td>
@@ -2960,7 +2962,7 @@ Kline, R. B. (2016a). Data <span>Preparation</span> and <span>Psychometrics</spa
 Kline, R. B. (2016b). <em>Principles and practice of structural equation modeling</em> (4th ed.). Guilford Publications. <a href="http://ebookcentral.proquest.com/lib/spu/detail.action?docID=4000663">http://ebookcentral.proquest.com/lib/spu/detail.action?docID=4000663</a>
 </div>
 <div id="ref-navarro_chapter_2020" class="csl-entry">
-Navarro, D. (2020b). Chapter 14: <span>Comparing</span> <span>Several</span> <span>Means</span> (<span>One</span>-<span>Way</span> <span>ANOVA</span>). In <em>Book: <span>Learning</span> <span>Statistics</span> with <span>R</span> - <span>A</span> tutorial for <span>Psychology</span> <span>Students</span> and other <span>Beginners</span></em>. Open Education Resource (OER) LibreTexts Project. <a href="https://stats.libretexts.org/Bookshelves/Applied_Statistics/Book%3A_Learning_Statistics_with_R_-_A_tutorial_for_Psychology_Students_and_other_Beginners_(Navarro)">https://stats.libretexts.org/Bookshelves/Applied_Statistics/Book%3A_Learning_Statistics_with_R_-_A_tutorial_for_Psychology_Students_and_other_Beginners_(Navarro)</a>
+Navarro, D. (2020b). Chapter 13: <span>Comparing</span> two means. In <em>Book: <span>Learning</span> <span>Statistics</span> with <span>R</span> - <span>A</span> tutorial for <span>Psychology</span> <span>Students</span> and other <span>Beginners</span></em>. Open Education Resource (OER) LibreTexts Project. <a href="https://stats.libretexts.org/Bookshelves/Applied_Statistics/Book%3A_Learning_Statistics_with_R_-_A_tutorial_for_Psychology_Students_and_other_Beginners_(Navarro)">https://stats.libretexts.org/Bookshelves/Applied_Statistics/Book%3A_Learning_Statistics_with_R_-_A_tutorial_for_Psychology_Students_and_other_Beginners_(Navarro)</a>
 </div>
 <div id="ref-ramdhani_affective_2018" class="csl-entry">
 Ramdhani, N., Thontowi, H. B., &amp; Ancok, D. (2018). Affective <span>Reactions</span> <span>Among</span> <span>Students</span> <span>Belonging</span> to <span>Ethnic</span> <span>Groups</span> <span>Engaged</span> in <span>Prior</span> <span>Conflict</span>. <em>Journal of Pacific Rim Psychology</em>, <em>12</em>, e2. <a href="https://doi.org/10.1017/prp.2017.22">https://doi.org/10.1017/prp.2017.22</a>

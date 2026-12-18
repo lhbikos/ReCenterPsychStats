@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>PREFACE | ReCentering Psych Stats</title>
   <meta name="description" content="PREFACE | ReCentering Psych Stats is an open education resource for teaching statistics with the open-source program, R, in a socially and culturally responsive manner. The series provides workflows and worked examples in R and each statistic is accompanied by an example APA style presentation of results. A core focus of the ReCentering series is simulated data from published articles that focus on issues of social justice and are, themselves, conducted in a socially responsive manner." />
-  <meta name="generator" content="bookdown 0.39 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.42 and GitBook 2.6.7" />
 
   <meta property="og:title" content="PREFACE | ReCentering Psych Stats" />
   <meta property="og:type" content="book" />
@@ -54,8 +54,9 @@
 
 
 <style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -165,6 +166,7 @@ div.csl-indent {
 <li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>BOOK COVER</a></li>
 <li class="chapter" data-level="" data-path="preface.html"><a href="preface.html"><i class="fa fa-check"></i>PREFACE</a>
 <ul>
+<li class="chapter" data-level="" data-path="preface.html"><a href="preface.html#ai-disclosure-statement"><i class="fa fa-check"></i>AI Disclosure Statement</a></li>
 <li class="chapter" data-level="" data-path="preface.html"><a href="preface.html#copyright-with-open-access"><i class="fa fa-check"></i>Copyright with Open Access</a></li>
 </ul></li>
 <li class="chapter" data-level="" data-path="acknowledgements.html"><a href="acknowledgements.html"><i class="fa fa-check"></i>ACKNOWLEDGEMENTS</a></li>
@@ -754,9 +756,9 @@ div.csl-indent {
             <section class="normal" id="section-">
 <div id="preface" class="section level1 unnumbered hasAnchor">
 <h1>PREFACE<a href="preface.html#preface" class="anchor-section" aria-label="Anchor link to header"></a></h1>
-<p><strong>If you are viewing this document, you should know that this is a book-in-progress. Early drafts are released for the purpose teaching my classes and gaining formative feedback from a host of stakeholders. The document was last updated on 07 Aug 2024</strong>. Emerging volumes on other statistics are posted on the <a href="https://lhbikos.github.io/BikosRVT/ReCenter.html">ReCentering Psych Stats</a> page at my research team’s website.</p>
+<p><strong>If you are viewing this document, you should know that it is perpetually-in-progress. Early drafts are released for the purpose teaching classes and gaining formative feedback from a host of stakeholders. The document was last updated on 18 Dec 2026</strong>. Throughout the OER are sceencasted lectures. When updating the book, the text is updated first and lectures are updated as time is available. If there is a discrepancy, the test will be the most current. Finally, R and R packages are dynamic. It is quite possible that a package will change and the script presented in this OER is no longer functional. Please leave feedback on the <a href="https://github.com/lhbikos/ReCenterPsychStats">GitHub repo</a> or send an email to <a href="recenterpsychstats@gmail.com">recenterpsychstats@gmail.com</a>.</p>
 <p><a href="https://youtu.be/yy0z85Wla7o">Screencasted Lecture Link</a></p>
-<p>To <em>center</em> a variable in regression means to set its value at zero and interpret all other values in relation to this reference point. Regarding race and gender, researchers often center male and White at zero. Further, it is typical that research vignettes in statistics textbooks are similarly seated in a White, Western (frequently U.S.), heteronormative, framework. The purpose of this project is to create a set of open educational resources (OER) appropriate for doctoral and post-doctoral training that contribute to a socially responsive pedagogy – that is, it contributes to justice, equity, diversity, and inclusion.</p>
+<p>To <em>center</em> a variable in regression means to set its value at zero and interpret all other values in relation to this reference point. Regarding race and gender, researchers often center male and White at zero. Further, it is typical that research vignettes in statistics textbooks are similarly seated in a White, Western (frequently U.S.), heteronormative, framework. The purpose of this project is to create a set of open educational resources (OER) appropriate for doctoral and post-doctoral statistics training that contribute to a socially responsive pedagogy – that is, it contributes to justice, equity, diversity, and inclusion.</p>
 <p>Statistics training in doctoral programs are frequently taught with fee-for-use programs (e.g., SPSS/AMOS, SAS, MPlus) that may not be readily available to the post-doctoral professional. In recent years, there has been an increase and improvement in R packages (e.g., <em>psych</em>, <em>lavaan</em>) used for analyses common to psychological research. Correspondingly, many graduate programs are transitioning to statistics training in R (free and open source). This is a challenge for post-doctoral psychologists who were trained with other software. This OER will offer statistics training with R and be freely available (specifically in a GitHub repository and posted through GitHub Pages) under a Creative Commons Attribution - Non Commercial - Share Alike license [CC BY-NC-SA 4.0].</p>
 <p>Training models for doctoral programs in health service psychology are commonly scholar-practitioner, scientist-practitioner, or clinical-scientist. An emerging model, the <em>scientist-practitioner-advocacy</em> training model, incorporates social justice advocacy so that graduates are equipped to recognize and address the sociocultural context of oppression and unjust distribution of resources and opportunities <span class="citation">(<a href="#ref-mallinckrodt_scientist-practitioner-advocate_2014">Mallinckrodt et al., 2014</a>)</span>. In statistics textbooks, the use of research vignettes engages the learner around a tangible scenario for identifying independent variables, dependent variables, covariates, and potential mechanisms of change. Many students recall examples in Field’s <span class="citation">(<a href="#ref-field_discovering_2012">2012</a>)</span> popular statistics text: Viagra to teach one-way ANOVA, beer goggles for two-way ANOVA, and bushtucker for repeated measures. What if the research vignettes were more socially responsive?</p>
 <p>In this OER, research vignettes will be from recently published articles where:</p>
@@ -766,7 +768,11 @@ div.csl-indent {
 <li>the lesson’s statistic is used in the article, and</li>
 <li>there is sufficient information in the article to simulate the data for the chapter example(s) and practice problem(s); or it is publicly available.</li>
 </ul>
-<p>In training for multicultural competence, the saying, “A fish doesn’t know that it’s wet” is often used to convey the notion that we are often unaware of our own cultural characteristics. In recent months and years, there has been an increased awakening to institutional and systemic factors that contribute to discrimination as a function of race, gender, nationality, class, and so forth. Queuing from the water metaphor, I am hopeful that a text that is recentered in the ways I have described can contribute to <em>changing the water</em> in higher education and in the profession of psychology.</p>
+<p>In training for multicultural competence, the saying, “A fish doesn’t know that it’s wet” is often used to convey the notion that we are often unaware of our own cultural characteristics. In recent years, there has been an increased awakening to institutional and systemic factors that contribute to discrimination as a function of race, gender, nationality, class, and so forth. Queuing from the water metaphor, I am hopeful that a text that is recentered in the ways I have described can contribute to <em>changing the water</em> in higher education and in the profession of psychology.</p>
+<div id="ai-disclosure-statement" class="section level2 unnumbered hasAnchor">
+<h2>AI Disclosure Statement<a href="preface.html#ai-disclosure-statement" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>As of January 1, 2027, all chapters and lessons in this OER were written before generative AI became a routine part of my workflow. Earlier code relied heavily on web searches across tutorials and community Q&amp;A sites such as Stack Exchange and Stack Overflow. During revisions and updates, I am using AI to diagnose and replace deprecated code, troubleshoot book rendering, locate vignettes, draft or refine definitions, and interpret statistical output (often through dialogic exchanges with Gemeni). All prose reflects my own authorship and editorial judgment rather than unedited AI generation. Guest authors are expected to follow these same practices.</p>
+</div>
 <div id="copyright-with-open-access" class="section level2 unnumbered hasAnchor">
 <h2>Copyright with Open Access<a href="preface.html#copyright-with-open-access" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>Copyright © 2023 by Lynette Bikos

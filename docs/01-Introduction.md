@@ -60,7 +60,7 @@ R code changes frequently and without notice. We generally discover changes in p
 
 Updating the screencasted lectures often occurs much later. If there is a discrepancy between the screencasted lectures and the code, the code is more current.
 
-If you discover errors, please e-mail them to recenterpsychstats@gmail.com.
+If you discover errors, please e-mail them to [recenterpsychstats@gmail.com](recenterpsychstats@gmail.com).
 
 
 

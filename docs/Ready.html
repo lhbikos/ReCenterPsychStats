@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>Chapter 2 Ready_Set_R | ReCentering Psych Stats</title>
   <meta name="description" content="Chapter 2 Ready_Set_R | ReCentering Psych Stats is an open education resource for teaching statistics with the open-source program, R, in a socially and culturally responsive manner. The series provides workflows and worked examples in R and each statistic is accompanied by an example APA style presentation of results. A core focus of the ReCentering series is simulated data from published articles that focus on issues of social justice and are, themselves, conducted in a socially responsive manner." />
-  <meta name="generator" content="bookdown 0.39 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.42 and GitBook 2.6.7" />
 
   <meta property="og:title" content="Chapter 2 Ready_Set_R | ReCentering Psych Stats" />
   <meta property="og:type" content="book" />
@@ -54,8 +54,9 @@
 
 
 <style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -165,6 +166,7 @@ div.csl-indent {
 <li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>BOOK COVER</a></li>
 <li class="chapter" data-level="" data-path="preface.html"><a href="preface.html"><i class="fa fa-check"></i>PREFACE</a>
 <ul>
+<li class="chapter" data-level="" data-path="preface.html"><a href="preface.html#ai-disclosure-statement"><i class="fa fa-check"></i>AI Disclosure Statement</a></li>
 <li class="chapter" data-level="" data-path="preface.html"><a href="preface.html#copyright-with-open-access"><i class="fa fa-check"></i>Copyright with Open Access</a></li>
 </ul></li>
 <li class="chapter" data-level="" data-path="acknowledgements.html"><a href="acknowledgements.html"><i class="fa fa-check"></i>ACKNOWLEDGEMENTS</a></li>
@@ -862,14 +864,14 @@ div.csl-indent {
 <p>To make a package operable, you need to open it. There are two primary ways to do this. The first is to use the library function.</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="Ready.html#cb6-1" tabindex="-1"></a><span class="co">#install.packages (&quot;psych&quot;)</span></span>
 <span id="cb6-2"><a href="Ready.html#cb6-2" tabindex="-1"></a><span class="fu">library</span> (psych)</span></code></pre></div>
-<p>The second way is to place a double colon between the package and function. This second method has become my preferred practice because it helps me remember what package goes with each function. It can also prevent R hiccups when there are identical function names and R does not know which package to use. Below is an example where I might ask for descriptives from the psych package. Because I have not yet uploaded data, I have hashtagged it out, making the command inoperable.</p>
+<p>The second way is to place a double colon between the package and function. This second method has become my preferred practice because it helps me remember what package goes with each function. It can also prevent R hiccups when there are identical function names and R does not know which package to use. Below is an example where I might ask for descriptives from the psych package. Because I have not yet uploaded data, I have hashtagged it out with the “#”, making the command inoperable.</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="Ready.html#cb7-1" tabindex="-1"></a><span class="co">#psych::describe(mydata)</span></span></code></pre></div>
 <p>There are exceptions. One is the <em>tidyverse</em> package. Some of my script uses pipes (%&gt;%) and pipes require <em>tidyverse</em> to be activated. This is why you will often see me call the <em>tidyverse</em> package with the <em>library()</em> function (as demonstrated above.)</p>
 </div>
 <div id="upload-the-data" class="section level3 hasAnchor" number="2.3.5">
 <h3><span class="header-section-number">2.3.5</span> Upload the data<a href="Ready.html#upload-the-data" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>When imported (or simulated) properly, data will appear as an object in the global environment.</p>
-<p>In the context of this OER, I will be simulating data in each lesson for immediate use in the lesson. This makes this web-based OER more <em>portable.</em> This also means that when working the problems in the chapter we do notneed to (a) write the data to a file or (b) import data from files. Because these are essential skills, I will demonstrate this process here – starting with simulating data.</p>
+<p>In the context of this OER, I will be simulating data in each lesson for immediate use in the lesson. This makes this web-based OER more <em>portable.</em> This also means that when working the problems in the chapter we do not need to (a) write the data to a file or (b) import data from files. Because these are essential skills, I will demonstrate this process here – starting with simulating data.</p>
 <p>At this point, simulating data is beyond the learning goals I have established for the chapter. I do need to include the code so that we get some data. The data I am simulating is used in the <a href="oneway.html#oneway">one-way ANOVA lesson</a>. The data is from the Tran and Lee <span class="citation">(<a href="#ref-tran_you_2014">2014</a>)</span> random clinical trial.</p>
 <p>In this simulation, I am simply creating an ID number, a condition (High, Low, Control), and a score on the dependent variable, “Accurate.” More information about this study is included in the <a href="oneway.html#oneway">one-way ANOVA chapter</a>.</p>
 <div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="Ready.html#cb8-1" tabindex="-1"></a><span class="co">#Note, this simulation results in a different datset than is in the OnewayANOVA lesson</span></span>
@@ -929,7 +931,7 @@ Accurate    3 90  1.52  0.68   1.55    1.54  0.70   0   3     3 -0.19    -0.34
 ID*      2.75
 COND*    0.09
 Accurate 0.07</code></pre>
-<p>Because “ID” is the case ID and COND is the factor (high, low, control), the only variable for which this data is sensible is “Accurate.” Nonetheless, this provides an example of how to apply a package’s function to a dataset. As we progress through the text we will learn how to manage the data so that we get the specific output we are seeking.</p>
+<p>Because “ID” is the case ID and COND is a factor with three discrete levels (high, low, control), the only variable for which this obtaining descriptive statistics is sensible is “Accurate.” Nonetheless, this provides an example of how to apply a package’s function to a dataset. As we progress through the text we will learn how to manage the data so that we get the specific output we are seeking.</p>
 </div>
 <div id="the-knitted-file" class="section level2 hasAnchor" number="2.5">
 <h2><span class="header-section-number">2.5</span> the knitted file<a href="Ready.html#the-knitted-file" class="anchor-section" aria-label="Anchor link to header"></a></h2>
@@ -1008,54 +1010,54 @@ Accurate 0.07</code></pre>
 <col width="19%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th align="left">Assignment Component</th>
 <th align="center">Points Possible</th>
 <th align="center">Points Earned</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td align="left">1. Download base R and R Studio</td>
 <td align="center">5</td>
 <td align="center">_____</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">2. Open and save an .rmd (R Markdown) file in a “sensible location” on your computer</td>
 <td align="center">5</td>
 <td align="center">_____</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">3. In the .rmd file, open a chunk and perform a simple mathematical operation of your choice (e.g., subtract your birth year from this year)</td>
 <td align="center">5</td>
 <td align="center">_____</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">4. Install at least three packages; we will commonly use <em>psych</em>, <em>tidyverse</em>, <em>dplyr</em>, <em>knitr</em>, <em>ggplot2</em>, <em>ggpubr</em>)</td>
 <td align="center">5</td>
 <td align="center">_____</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">5. Copy the simulation in this lesson to your .rmd file. Change the random seed and run the simulation. Save the resulting data as a .csv or .rds file <em>in the same file as you saved the .rmd file</em>.</td>
 <td align="center">5</td>
 <td align="center">_____</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">6. Clear your environment (broom in upper right). Open the simulated file that you saved.</td>
 <td align="center">5</td>
 <td align="center">_____</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">7. Run the <em>describe()</em> function from the <em>psych</em> package with your simulated data that you imported from your local drive.</td>
 <td align="center">5</td>
 <td align="center">_____</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">8. Demonstration/discussion with a grader.</td>
 <td align="center">5</td>
 <td align="center">_____</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left"><strong>Totals</strong></td>
 <td align="center">40</td>
 <td align="center">_____</td>

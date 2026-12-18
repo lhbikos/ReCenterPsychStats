@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>Chapter 3 Preliminary Analyses | ReCentering Psych Stats</title>
   <meta name="description" content="Chapter 3 Preliminary Analyses | ReCentering Psych Stats is an open education resource for teaching statistics with the open-source program, R, in a socially and culturally responsive manner. The series provides workflows and worked examples in R and each statistic is accompanied by an example APA style presentation of results. A core focus of the ReCentering series is simulated data from published articles that focus on issues of social justice and are, themselves, conducted in a socially responsive manner." />
-  <meta name="generator" content="bookdown 0.39 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.42 and GitBook 2.6.7" />
 
   <meta property="og:title" content="Chapter 3 Preliminary Analyses | ReCentering Psych Stats" />
   <meta property="og:type" content="book" />
@@ -54,8 +54,9 @@
 
 
 <style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -165,6 +166,7 @@ div.csl-indent {
 <li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>BOOK COVER</a></li>
 <li class="chapter" data-level="" data-path="preface.html"><a href="preface.html"><i class="fa fa-check"></i>PREFACE</a>
 <ul>
+<li class="chapter" data-level="" data-path="preface.html"><a href="preface.html#ai-disclosure-statement"><i class="fa fa-check"></i>AI Disclosure Statement</a></li>
 <li class="chapter" data-level="" data-path="preface.html"><a href="preface.html#copyright-with-open-access"><i class="fa fa-check"></i>Copyright with Open Access</a></li>
 </ul></li>
 <li class="chapter" data-level="" data-path="acknowledgements.html"><a href="acknowledgements.html"><i class="fa fa-check"></i>ACKNOWLEDGEMENTS</a></li>
@@ -969,7 +971,7 @@ div.csl-indent {
 <col width="33%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th align="left">Abbreviation</th>
 <th align="left">Unabbreviated</th>
 <th align="left">Used for</th>
@@ -977,25 +979,25 @@ div.csl-indent {
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td align="left">num</td>
 <td align="left">numerical</td>
 <td align="left">numbers that allow decimals or fractional values</td>
 <td align="left">quasi-interval, interval, or ratio</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">int</td>
 <td align="left">integer</td>
 <td align="left">whole numbers (no decimals)</td>
 <td align="left">quasi-interval, interval, or ratio</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">chr</td>
 <td align="left">character</td>
 <td align="left">sometimes termed “string” variables, these are interpreted as words</td>
 <td align="left">NA</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">Factor</td>
 <td align="left">factor</td>
 <td align="left">two or more categories; R imposes an alphabetical order; the user can re-specify the order based on the logic of the design</td>
@@ -1013,7 +1015,7 @@ div.csl-indent {
 <col width="11%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th align="left">Name</th>
 <th align="left">Variable</th>
 <th align="left">How assessed</th>
@@ -1022,56 +1024,56 @@ div.csl-indent {
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td align="left">OvDis</td>
 <td align="left">Overt racial discrimination</td>
 <td align="left">9 items, 1-to-4 Likert scaling for frequency and stressfulness assessed separately, then multiplied</td>
 <td align="left">quasi-interval</td>
 <td align="left">numerical</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">mAggr</td>
 <td align="left">Racial and ethnic microaggressions</td>
 <td align="left">28 items, 1-to-4 Likert scaling for frequency and stressfulness assessed separately, then multiplied</td>
 <td align="left">quasi-interval</td>
 <td align="left">numerical</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">Neuro</td>
 <td align="left">Neuroticism</td>
 <td align="left">4 items, 1-to-5 Likert scaling</td>
 <td align="left">quasi-interval</td>
 <td align="left">numerical</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">nAff</td>
 <td align="left">Negative affect</td>
 <td align="left">6 items, 1-to-4 Likert scaling</td>
 <td align="left">quasi-interval</td>
 <td align="left">numerical</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">psyDist</td>
 <td align="left">Psychological distress</td>
 <td align="left">6 items, 1-to-5 Likert scaling</td>
 <td align="left">quasi-interval</td>
 <td align="left">numerical</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">Alcohol</td>
 <td align="left">Hazardous alcohol use</td>
 <td align="left">10 items, 0-to-4 Likert scaling</td>
 <td align="left">quasi-interval</td>
 <td align="left">numerical</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">drProb</td>
 <td align="left">Drinking problems</td>
 <td align="left">10 items, 0-to-4 Likert scaling</td>
 <td align="left">quasi-interval</td>
 <td align="left">numerical</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">RacEth</td>
 <td align="left">Race Ethnicity</td>
 <td align="left">3 categories</td>
@@ -1147,13 +1149,13 @@ R is an incredible tool in that we can type out mathematical operations, use fun
 <p>The middle value in a set of values is the <strong>median</strong>. The easiest way to calculate the median is to sort the numbers:</p>
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th align="left">Unsorted</th>
 <th align="center">Sorted</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td align="left">2, 3, 2, 1, 5,</td>
 <td align="center">1, 2, 2, 3, 5</td>
 </tr>
@@ -1512,7 +1514,7 @@ normtest.p      0.000000000000000000002486005</code></pre>
 <p>Comparing the skewness and kurtosis type=1 values to the skew.2SE and kurt.2SE values, we can see the interpretive challenges.</p>
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th align="left">Variable</th>
 <th align="center">skewness</th>
 <th align="center">skew.2SE</th>
@@ -1521,21 +1523,21 @@ normtest.p      0.000000000000000000002486005</code></pre>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td align="left">nAff</td>
 <td align="center">0.575</td>
 <td align="center">3.141***</td>
 <td align="center">-0.176</td>
 <td align="center">-0.481</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">mAggr</td>
 <td align="center">0.926</td>
 <td align="center">5.059***</td>
 <td align="center">0.575</td>
 <td align="center">1.572**</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">drProb</td>
 <td align="center">0.783</td>
 <td align="center">4.278***</td>
@@ -1763,44 +1765,44 @@ that could have caused the sample correlation (Cumming, 2014).
 <col width="20%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th align="left">Working the problem with R and R packages</th>
 <th align="center">Points Poss</th>
 <th align="left">Points Earned</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td align="left">1. Create a df with 3 continuously scaled variables of interest</td>
 <td align="center">3</td>
 <td align="left">_______</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">2. Produce descriptive statistics</td>
 <td align="center">3</td>
 <td align="left">_______</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">3. Produce SPLOM/pairs.panels</td>
 <td align="center">3</td>
 <td align="left">_______</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">4. Produce an apaTables matrix</td>
 <td align="center">3</td>
 <td align="left">_______</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">5. Produce an APA Style write-up of the preliminary analyses</td>
 <td align="center">5</td>
 <td align="left">_______</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">6. Explanation/discussion with a grader</td>
 <td align="center">5</td>
 <td align="left">_______</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">**Totals</td>
 <td align="center">22</td>
 <td align="left">_______</td>
@@ -1814,64 +1816,64 @@ that could have caused the sample correlation (Cumming, 2014).
 <col width="20%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th align="left">Hand Calculations</th>
 <th align="center">Points Possible</th>
 <th align="left">Points Earned</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td align="left">1. Create a variable that represents the mean.</td>
 <td align="center">2</td>
 <td align="left">_______</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">2. Create a variable that represents the mean deviation.</td>
 <td align="center">2</td>
 <td align="left">_______</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">3. What is the value of the <em>sum</em> of mean deviations?</td>
 <td align="center">2</td>
 <td align="left">_______</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">4. Create a variable that represents the absolute mean deviation. What is the <em>sum</em> of the absolute mean deviation? What is the value of the <em>mean</em> of the absolute mean deviation? What does this value tell you?</td>
 <td align="center">4</td>
 <td align="left">_______</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">5. Create a variable that represents the mean deviation squared.</td>
 <td align="center">2</td>
 <td align="left">_______</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">6. What are the values of the sum of squared deviations around the mean <span class="math inline">\(SS\)</span>, variance <span class="math inline">\(s^2\)</span>, and standard deviation (<span class="math inline">\(s\)</span>)?</td>
 <td align="center">3</td>
 <td align="left">_______</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">7. Using the same general approach, calculate the mean deviation and standard deviation for a second, continuously scaled variable.</td>
 <td align="center">5</td>
 <td align="left">_______</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">8. Create a variable that represents the <em>cross-product</em> (of the mean deviations). What is the sum of these cross-products?</td>
 <td align="center">2</td>
 <td align="left">_______</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">9. Calculate the value of their covariance.</td>
 <td align="center">2</td>
 <td align="left">_______</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">8. Calculate value of correlation coefficient.</td>
 <td align="center">2</td>
 <td align="left">_______</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left"><strong>Totals</strong></td>
 <td align="center">26</td>
 <td align="left">_______</td>

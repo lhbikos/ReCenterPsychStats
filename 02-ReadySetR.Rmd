@@ -120,7 +120,7 @@ To make a package operable, you need to open it. There are two primary ways to d
 library (psych)
 ```
 
-The second way is to place a double colon between the package and function. This second method has become my preferred practice because it helps me remember what package goes with each function. It can also prevent R hiccups when there are identical function names and R does not know which package to use. Below is an example where I might ask for descriptives from the psych package. Because I have not yet uploaded data, I have hashtagged it out, making the command inoperable.
+The second way is to place a double colon between the package and function. This second method has become my preferred practice because it helps me remember what package goes with each function. It can also prevent R hiccups when there are identical function names and R does not know which package to use. Below is an example where I might ask for descriptives from the psych package. Because I have not yet uploaded data, I have hashtagged it out with the "#", making the command inoperable.
 
 ```{r}
 #psych::describe(mydata)
@@ -133,7 +133,7 @@ There are exceptions. One is the *tidyverse* package. Some of my script uses pip
 
 When imported (or simulated) properly, data will appear as an object in the global environment. 
 
-In the context of this OER, I will be simulating data in each lesson for immediate use in the lesson. This makes this web-based OER more *portable.* This also means that when working the problems in the chapter we do notneed to (a) write the data to a file or (b) import data from files. Because these are essential skills, I will demonstrate this process here -- starting with simulating data.
+In the context of this OER, I will be simulating data in each lesson for immediate use in the lesson. This makes this web-based OER more *portable.* This also means that when working the problems in the chapter we do not need to (a) write the data to a file or (b) import data from files. Because these are essential skills, I will demonstrate this process here -- starting with simulating data.
 
 At this point, simulating data is beyond the learning goals I have established for the chapter. I do need to include the code so that we get some data. The data I am simulating is used in the [one-way ANOVA lesson](#oneway). The data is from the Tran and Lee [-@tran_you_2014] random clinical trial. 
 
@@ -215,7 +215,7 @@ Let's run some simple descriptives. In the script below, I am using the *psych* 
 ```{r tidy=TRUE, tidy.opts=list(width.cutoff=70)}
 round(psych::describe(Acc_sim30),3)
 ```
-Because "ID" is the case ID and COND is the factor (high, low, control), the only variable for which this data is sensible is "Accurate." Nonetheless, this provides an example of how to apply a package's function to a dataset. As we progress through the text we will learn how to manage the data so that we get the specific output we are seeking.
+Because "ID" is the case ID and COND is a factor with three discrete levels (high, low, control), the only variable for which this obtaining descriptive statistics is sensible is "Accurate." Nonetheless, this provides an example of how to apply a package's function to a dataset. As we progress through the text we will learn how to manage the data so that we get the specific output we are seeking.
 
 ## the knitted file
 

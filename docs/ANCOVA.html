@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>Chapter 11 Analysis of Covariance | ReCentering Psych Stats</title>
   <meta name="description" content="Chapter 11 Analysis of Covariance | ReCentering Psych Stats is an open education resource for teaching statistics with the open-source program, R, in a socially and culturally responsive manner. The series provides workflows and worked examples in R and each statistic is accompanied by an example APA style presentation of results. A core focus of the ReCentering series is simulated data from published articles that focus on issues of social justice and are, themselves, conducted in a socially responsive manner." />
-  <meta name="generator" content="bookdown 0.39 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.42 and GitBook 2.6.7" />
 
   <meta property="og:title" content="Chapter 11 Analysis of Covariance | ReCentering Psych Stats" />
   <meta property="og:type" content="book" />
@@ -54,8 +54,9 @@
 
 
 <style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -165,6 +166,7 @@ div.csl-indent {
 <li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>BOOK COVER</a></li>
 <li class="chapter" data-level="" data-path="preface.html"><a href="preface.html"><i class="fa fa-check"></i>PREFACE</a>
 <ul>
+<li class="chapter" data-level="" data-path="preface.html"><a href="preface.html#ai-disclosure-statement"><i class="fa fa-check"></i>AI Disclosure Statement</a></li>
 <li class="chapter" data-level="" data-path="preface.html"><a href="preface.html#copyright-with-open-access"><i class="fa fa-check"></i>Copyright with Open Access</a></li>
 </ul></li>
 <li class="chapter" data-level="" data-path="acknowledgements.html"><a href="acknowledgements.html"><i class="fa fa-check"></i>ACKNOWLEDGEMENTS</a></li>
@@ -1230,19 +1232,19 @@ that could have caused the sample correlation (Cumming, 2014).
 <p>Ultimately, I would want a table that included this information. Please refer to the APA style manual for more proper formatting for a manuscript that requires APA style.</p>
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th align="left">Table 1</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td align="left">Unadjusted and Covariate-Adjusted Descriptive Statistics</td>
 </tr>
 </tbody>
 </table>
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th align="left">Condition</th>
 <th align="center">Unadjusted</th>
 <th align="center">Covariate-Adjusted</th>
@@ -1253,7 +1255,7 @@ that could have caused the sample correlation (Cumming, 2014).
 </table>
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th align="left"></th>
 <th align="center"><em>M</em></th>
 <th align="center"><em>SD</em></th>
@@ -1262,14 +1264,14 @@ that could have caused the sample correlation (Cumming, 2014).
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td align="left">Friends</td>
 <td align="center">59.02</td>
 <td align="center">21.65</td>
 <td align="center">59.01</td>
 <td align="center">2.04</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">Little Mosque</td>
 <td align="center">73.92</td>
 <td align="center">18.51</td>
@@ -1495,19 +1497,19 @@ that could have caused the sample correlation (Cumming, 2014).
 <p>Ultimately, I would want a table that included this information. Please refer to the APA style manual for more proper formatting for a manuscript that requires APA style.</p>
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th align="left">Table 1b</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td align="left">Unadjusted and Covariate-Adjusted Descriptive Statistics</td>
 </tr>
 </tbody>
 </table>
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th align="left">Condition</th>
 <th align="center">Unadjusted</th>
 <th align="center">Covariate-Adjusted</th>
@@ -1518,7 +1520,7 @@ that could have caused the sample correlation (Cumming, 2014).
 </table>
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th align="left"></th>
 <th align="center"><em>M</em></th>
 <th align="center"><em>SD</em></th>
@@ -1527,14 +1529,14 @@ that could have caused the sample correlation (Cumming, 2014).
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td align="left">Friends</td>
 <td align="center">59.02</td>
 <td align="center">21.65</td>
 <td align="center">59.03</td>
 <td align="center">2.04</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">Little Mosque</td>
 <td align="center">73.92</td>
 <td align="center">18.51</td>
@@ -1617,54 +1619,54 @@ Using the lecture and workflow (chart) as a guide, please work through all the s
 <col width="19%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th align="left">Assignment Component</th>
 <th align="center">Points Possible</th>
 <th align="center">Points Earned</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td align="left">1. Narrate the research vignette, describing the IV, DV, and COV.</td>
 <td align="center">5</td>
 <td align="center">_____</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">2. Simulate (or import) and format data.</td>
 <td align="center">5</td>
 <td align="center">_____</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">3. Evaluate statistical assumptions.</td>
 <td align="center">5</td>
 <td align="center">_____</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">4. Conduct omnibus ANCOVA (w effect size).</td>
 <td align="center">5</td>
 <td align="center">_____</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">5. If the IV has three or more levels, conduct follow-up tests.</td>
 <td align="center">5</td>
 <td align="center">_____</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">6. Present means and covariate-adjusted means; interpret them.</td>
 <td align="center">5</td>
 <td align="center">_____</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">7. APA style results with table(s) and figure.</td>
 <td align="center">5</td>
 <td align="center">_____</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">8. Explanation to grader.</td>
 <td align="center">5</td>
 <td align="center">_____</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left"><strong>Totals</strong></td>
 <td align="center">35</td>
 <td align="center">_____</td>
@@ -1872,19 +1874,19 @@ SRPed_MLTV2 3.250000   5 1.750000 -1.730808 2.909250 0.080228</code></pre>
 <p>In the case of ANCOVA, a table that compares unadjusted and covariate-adjusted means can be helpful. The lesson contains some script to export data. I will create a table to demonstrate how this might work:</p>
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th align="left">Table 1</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td align="left">Unadjusted and Covariate-Adjusted Descriptive Statistics</td>
 </tr>
 </tbody>
 </table>
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th align="left">Centering</th>
 <th align="center">Unadjusted</th>
 <th align="center">Covariate-Adjusted</th>
@@ -1895,7 +1897,7 @@ SRPed_MLTV2 3.250000   5 1.750000 -1.730808 2.909250 0.080228</code></pre>
 </table>
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th align="left"></th>
 <th align="center"><em>M</em></th>
 <th align="center"><em>SD</em></th>
@@ -1904,14 +1906,14 @@ SRPed_MLTV2 3.250000   5 1.750000 -1.730808 2.909250 0.080228</code></pre>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td align="left">Pre-centered</td>
 <td align="center">4.381277</td>
 <td align="center">0.633</td>
 <td align="center">4.381639</td>
 <td align="center">0.067</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">Re-centered</td>
 <td align="center">4.732143</td>
 <td align="center">0.425</td>

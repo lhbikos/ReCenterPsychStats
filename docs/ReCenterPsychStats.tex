@@ -2,11 +2,13 @@
 \PassOptionsToPackage{unicode}{hyperref}
 \PassOptionsToPackage{hyphens}{url}
 \PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
-%
 \documentclass[
   11pt,
 ]{book}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
 \usepackage{iftex}
 \ifPDFTeX
   \usepackage[T1]{fontenc}
@@ -37,8 +39,6 @@
 }{% if KOMA class
   \KOMAoptions{parskip=half}}
 \makeatother
-\usepackage{xcolor}
-\usepackage[margin=1in]{geometry}
 \usepackage{color}
 \usepackage{fancyvrb}
 \newcommand{\VerbBar}{|}
@@ -80,6 +80,7 @@
 \newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.5,0.5,0.5}{#1}}
 \newcommand{\WarningTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textbf{\textit{#1}}}}
 \usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
 \usepackage{calc} % for calculating minipage widths
 % Correct order of tables after \paragraph or \subparagraph
 \usepackage{etoolbox}
@@ -91,32 +92,34 @@
 \makesavenoteenv{longtable}
 \usepackage{graphicx}
 \makeatletter
-\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
-\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
-\makeatother
-% Scale images if necessary, so that they will not overflow the page
-% margins by default, and it is still possible to overwrite the defaults
-% using explicit options in \includegraphics[width, height, ...]{}
-\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
 % Set default figure placement to htbp
-\makeatletter
 \def\fps@figure{htbp}
 \makeatother
 \setlength{\emergencystretch}{3em} % prevent overfull lines
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-\setcounter{secnumdepth}{5}
+\usepackage[]{natbib}
+\bibliographystyle{plainnat}
 \usepackage{booktabs}
 
 
-\ifLuaTeX
-  \usepackage{selnolig}  % disable illegal ligatures
-\fi
-\usepackage[]{natbib}
-\bibliographystyle{plainnat}
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
 \hypersetup{
   pdftitle={ReCentering Psych Stats},
   pdfauthor={Lynette H. Bikos, PhD, ABPP (she/her)},
@@ -129,20 +132,19 @@
 
 \title{ReCentering Psych Stats}
 \author{Lynette H. Bikos, PhD, ABPP (she/her)}
-\date{Last updated 07 Aug 2024}
+\date{Last updated 18 Dec 2026}
 
 \begin{document}
 \maketitle
 
 {
-\hypersetup{linkcolor=}
 \setcounter{tocdepth}{3}
 \tableofcontents
 }
 \chapter*{BOOK COVER}\label{book-cover}
 
 
-\includegraphics{images/ReCenterPsychStats-bookcover2.jpg} This open education resource is available in three formats:
+\pandocbounded{\includegraphics[keepaspectratio,alt={An image of the book cover. It includes four quadrants of non-normal distributions representing gender, race/ethnicty, sustainability/global concerns, and journal articles}]{images/ReCenterPsychStats-bookcover2.jpg}} This open education resource is available in three formats:
 
 \begin{itemize}
 \tightlist
@@ -167,11 +169,11 @@ ISBN-13: 979-8-9868768-2-5 (Ebook - online); ISBN-13: 979-8-9868768-3-2 (Ebook -
 \chapter*{PREFACE}\label{preface}
 
 
-\textbf{If you are viewing this document, you should know that this is a book-in-progress. Early drafts are released for the purpose teaching my classes and gaining formative feedback from a host of stakeholders. The document was last updated on 07 Aug 2024}. Emerging volumes on other statistics are posted on the \href{https://lhbikos.github.io/BikosRVT/ReCenter.html}{ReCentering Psych Stats} page at my research team's website.
+\textbf{If you are viewing this document, you should know that it is perpetually-in-progress. Early drafts are released for the purpose teaching classes and gaining formative feedback from a host of stakeholders. The document was last updated on 18 Dec 2026}. Throughout the OER are sceencasted lectures. When updating the book, the text is updated first and lectures are updated as time is available. If there is a discrepancy, the test will be the most current. Finally, R and R packages are dynamic. It is quite possible that a package will change and the script presented in this OER is no longer functional. Please leave feedback on the \href{https://github.com/lhbikos/ReCenterPsychStats}{GitHub repo} or send an email to \url{recenterpsychstats@gmail.com}.
 
 \href{https://youtu.be/yy0z85Wla7o}{Screencasted Lecture Link}
 
-To \emph{center} a variable in regression means to set its value at zero and interpret all other values in relation to this reference point. Regarding race and gender, researchers often center male and White at zero. Further, it is typical that research vignettes in statistics textbooks are similarly seated in a White, Western (frequently U.S.), heteronormative, framework. The purpose of this project is to create a set of open educational resources (OER) appropriate for doctoral and post-doctoral training that contribute to a socially responsive pedagogy -- that is, it contributes to justice, equity, diversity, and inclusion.
+To \emph{center} a variable in regression means to set its value at zero and interpret all other values in relation to this reference point. Regarding race and gender, researchers often center male and White at zero. Further, it is typical that research vignettes in statistics textbooks are similarly seated in a White, Western (frequently U.S.), heteronormative, framework. The purpose of this project is to create a set of open educational resources (OER) appropriate for doctoral and post-doctoral statistics training that contribute to a socially responsive pedagogy -- that is, it contributes to justice, equity, diversity, and inclusion.
 
 Statistics training in doctoral programs are frequently taught with fee-for-use programs (e.g., SPSS/AMOS, SAS, MPlus) that may not be readily available to the post-doctoral professional. In recent years, there has been an increase and improvement in R packages (e.g., \emph{psych}, \emph{lavaan}) used for analyses common to psychological research. Correspondingly, many graduate programs are transitioning to statistics training in R (free and open source). This is a challenge for post-doctoral psychologists who were trained with other software. This OER will offer statistics training with R and be freely available (specifically in a GitHub repository and posted through GitHub Pages) under a Creative Commons Attribution - Non Commercial - Share Alike license {[}CC BY-NC-SA 4.0{]}.
 
@@ -191,7 +193,12 @@ In this OER, research vignettes will be from recently published articles where:
   there is sufficient information in the article to simulate the data for the chapter example(s) and practice problem(s); or it is publicly available.
 \end{itemize}
 
-In training for multicultural competence, the saying, ``A fish doesn't know that it's wet'' is often used to convey the notion that we are often unaware of our own cultural characteristics. In recent months and years, there has been an increased awakening to institutional and systemic factors that contribute to discrimination as a function of race, gender, nationality, class, and so forth. Queuing from the water metaphor, I am hopeful that a text that is recentered in the ways I have described can contribute to \emph{changing the water} in higher education and in the profession of psychology.
+In training for multicultural competence, the saying, ``A fish doesn't know that it's wet'' is often used to convey the notion that we are often unaware of our own cultural characteristics. In recent years, there has been an increased awakening to institutional and systemic factors that contribute to discrimination as a function of race, gender, nationality, class, and so forth. Queuing from the water metaphor, I am hopeful that a text that is recentered in the ways I have described can contribute to \emph{changing the water} in higher education and in the profession of psychology.
+
+\section*{AI Disclosure Statement}\label{ai-disclosure-statement}
+
+
+As of January 1, 2027, all chapters and lessons in this OER were written before generative AI became a routine part of my workflow. Earlier code relied heavily on web searches across tutorials and community Q\&A sites such as Stack Exchange and Stack Overflow. During revisions and updates, I am using AI to diagnose and replace deprecated code, troubleshoot book rendering, locate vignettes, draft or refine definitions, and interpret statistical output (often through dialogic exchanges with Gemeni). All prose reflects my own authorship and editorial judgment rather than unedited AI generation. Guest authors are expected to follow these same practices.
 
 \section*{Copyright with Open Access}\label{copyright-with-open-access}
 
@@ -207,11 +214,11 @@ A \href{https://github.com/lhbikos/ReCenterPsychStats}{GitHub open-source reposi
 \chapter*{ACKNOWLEDGEMENTS}\label{acknowledgements}
 
 
-As a doctoral student at the University of Kansas (1992-1996), I learned that ``a foreign language'' was a graduation requirement. \emph{Please note that as one who studies the intersections of global, vocational, and sustainable psychology, I regret that I do not have language skills beyond English.} This could have been met with credit from high school, but my rural, mid-Missouri high school did not offer such classes. This requirement would have typically been met with courses taken during an undergraduate program -- but my non-teaching degree in the University of Missouri's School of Education was exempt from this. The requirement could have also been met with a computer language (FORTRAN, C++) -- but I did not have any of those either. There was a tiny footnote on my doctoral degree plan that indicated that a 2-credit course, ``SPSS for Windows'' would substitute for the language requirement. Given that it was taught by my one of my favorite professors, I readily signed up. As it turns out, Samuel B. Green, PhD, was using the course to draft chapters in the textbook \citep{green_using_2017} that has been so helpful for so many. Unfortunately, Drs. Green (1947 - 2018) and Salkind (1947 - 2017) are no longer with us. I have worn out numerous versions of their text. Another favorite text of mine has been Dr.~Barbara Byrne's \citeyearpar{byrne_structural_2016}, ``Structural Equation Modeling with AMOS.'' I loved the way she worked through each problem and paired it with a published journal article, so that the user could see how the statistical evaluation fit within the larger project/article. I took my tea-stained text with me to a workshop she taught at APA and was proud of the signature she added to it. Dr.~Byrne created SEM texts for a number of statistical programs (e.g., LISREL, EQS, MPlus). As I was learning R, I wrote Dr.~Byrne, asking if she had an edition teaching SEM/CFA with R. She promptly wrote back, saying that she did not have the bandwidth to learn a new statistics package. We lost Dr.~Byrne in December 2020. I am so grateful to these role models for their contributions to my statistical training. I am also grateful for the doctoral students who have taken my courses and are continuing to provide input for how to improve the materials.
+As a doctoral student at the University of Kansas (1992-1996), I learned that ``a foreign language'' was a graduation requirement. \emph{Please note that as one who studies the intersections of global, vocational, and sustainable psychology, I regret that I do not have language skills beyond English.} This could have been met with credit from high school, but my rural, mid-Missouri high school did not offer such classes. This requirement would have typically been met with courses taken during an undergraduate program -- but my non-teaching degree in the University of Missouri's School of Education was exempt from this. The requirement could have also been met with a computer language (FORTRAN, C++) -- but I did not have any of those either. There was a tiny footnote on my doctoral degree plan that indicated that a 2-credit course, ``SPSS for Windows'' would substitute for the language requirement. Given that it was taught by my one of my favorite professors, I readily signed up. As it turns out, Samuel B. Green, PhD, was using the course to draft chapters in the textbook \citep{green_using_2017} that has been so helpful for so many. Unfortunately, Drs. Green (1947 - 2018) and Salkind (1947 - 2017) are no longer with us. I have worn out numerous versions of their text. Another favorite text of mine has been Dr.~Barbara Byrne's \citeyearpar{byrne_structural_2016}, ``Structural Equation Modeling with AMOS.'' I loved Byrne's step-by-step guidance through each statistic and the way she paired the instruction with a published journal article, so that the user could see how the statistical evaluation fit within the larger project/article. I took my tea-stained text with me to a workshop she taught at APA and was proud of the signature she added to it. Dr.~Byrne created SEM texts for a number of statistical programs (e.g., LISREL, EQS, MPlus). As I was learning R, I wrote Dr.~Byrne, asking if she had an edition teaching SEM/CFA with R. She promptly wrote back, saying that she did not have the bandwidth to learn a new statistics package. We lost Dr.~Byrne in December 2020. I am so grateful to these role models for their contributions to my statistical training. I am also grateful for the doctoral students who have taken my courses and are continuing to provide input for how to improve the materials.
 
-The inspiration for training materials that re*center statistics and research methods came from the \href{https://www.academics4blacklives.com/}{Academics for Black Survival and Wellness Initiative}. This project, co-founded by Della V. Mosley, Ph.D., and Pearis L. Bellamy, M.S., made clear the necessity and urgency for change in higher education and the profession of psychology.
+The inspiration for training materials that re*center statistics and research methods came from the \href{https://www.academics4blacklives.com/}{Academics for Black Survival and Wellness Initiative}. This project, co-founded by Della V. Mosley, Ph.D., and Pearis L. Bellamy, M.S. (now Pearis Jean, Ph.D.), made clear the necessity and urgency for change in higher education and the profession of psychology.
 
-At very practical levels, I am indebted to SPU's Library, and more specifically, SPU's Education, Technology, and Media Department. Assistant Dean for Instructional Design and Emerging Technologies, R. John Robertson, MSc, MCS, has offered unlimited consultation, support, and connection. Senior Instructional Designer in Graphics \& Illustrations, Dominic Wilkinson, designed the logo and bookcover. Psychology and Scholarly Communications Librarian, Kristin Hoffman, MLIS, has provided consultation on topics ranging from OERS to citations. I am also indebted to Associate Vice President, Teaching and Learning at Kwantlen Polytechnic University, Rajiv Jhangiani, PhD. Dr.~Jhangiani's text \citeyearpar{jhangiani_research_2019} was the first OER I ever used and I was grateful for his encouraging conversation.
+At very practical levels, I am indebted to the Ames Library and within it, the Education, Technology, and Media Department at Seattle Pacific University. Assistant Dean for Instructional Design and Emerging Technologies (now Dean of the Library) R. John Robertson, MSc, MCS, has offered unlimited consultation, support, and connection. Senior Instructional Designer in Graphics \& Illustrations, Dominic Wilkinson, designed the logo and bookcover. Psychology and Scholarly Communications Librarian, Kristin Hoffman, MLIS, has provided consultation on topics ranging from OERS to citations. I am also indebted to Associate Vice President, Teaching and Learning at Kwantlen Polytechnic University, Rajiv Jhangiani, PhD. Dr.~Jhangiani's text \citeyearpar{jhangiani_research_2019} was the first OER I ever used and I was grateful for his encouraging conversation.
 
 The creation of this OER has relied on strong peer and student support. Many thanks to Thane Erickson, PhD for being the first to pilot the resource (and approach to teaching) in his class. Students (both paid and unpaid) have served as editorial assistants in copyediting the text and correcting the text captions. Students who have held the Editorial Assistant role include Chloe Gellhaus, Brooklyn Morrison, Grace Leasure, Sarah Day, Ellie Smith, Tara Shelby, Keyera Gaulden, Kiana Clay, Lexa Gambrill, Ashley Righetti, and Jaylee York.
 
@@ -319,7 +326,7 @@ R code changes frequently and without notice. We generally discover changes in p
 
 Updating the screencasted lectures often occurs much later. If there is a discrepancy between the screencasted lectures and the code, the code is more current.
 
-If you discover errors, please e-mail them to \href{mailto:recenterpsychstats@gmail.com}{\nolinkurl{recenterpsychstats@gmail.com}}.
+If you discover errors, please e-mail them to \url{recenterpsychstats@gmail.com}.
 
 \section{Introduction to the Data Set Used for Homeworked Examples}\label{introduction-to-the-data-set-used-for-homeworked-examples}
 
@@ -357,10 +364,11 @@ The data file is titled \emph{ReC.rds} and can be retrieved with this code:
 
 The following can serve as a codebook:
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1702}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5638}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2660}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1702}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5638}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2660}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Variable
@@ -384,12 +392,14 @@ Quarter & Academic term in which course was taught (fall, winter, spring) & Nomi
 ProgramYear & A potential confound to the study. During the changes from SPSS to R and the explicit recentering, the program was also moving the stats sequence from the second to the first year of the doctoral program. First = course taken during first year; Second = course taken during second year; Transition = course taken during the transition period. & Nominal/factor \\
 SPFC.Decolonize.Opt.Out & Students were given the opportunity to exclude their data from analysis. Such data was removed prior to any analysis and not included in this set. & Character \\
 \end{longtable}
+}
 
 COURSE EVALUATION ITEMS; 5-point Likert scaling from 1(\emph{strongly disagree}) to 5(\emph{strongly agree}). Higher scores are more favorable evaluations.
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.1905}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.8095}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.1905}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.8095}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Variable
@@ -424,6 +434,7 @@ RegPrepare & I regularly read, reviewed, visited/logged on, or completed assigne
 EffectiveLearning & This course has consisted of course activities/tasks that were effective in helping me learn (e.g., discussions, readings, assignments, labs, or other activities). \\
 AccessibleInstructor & The instructor has been accessible (e.g., discussion sessions, virtual office hours, phone, chat, email, online forum or conference, etc.). \\
 \end{longtable}
+}
 
 From these variables, I created three scales to assess valued by the student (Valued), traditional pedagogy (TradPed), and socially responsive pedagogy (SRped). I will use these in the demonstrations.
 
@@ -636,7 +647,7 @@ To make a package operable, you need to open it. There are two primary ways to d
 \end{Highlighting}
 \end{Shaded}
 
-The second way is to place a double colon between the package and function. This second method has become my preferred practice because it helps me remember what package goes with each function. It can also prevent R hiccups when there are identical function names and R does not know which package to use. Below is an example where I might ask for descriptives from the psych package. Because I have not yet uploaded data, I have hashtagged it out, making the command inoperable.
+The second way is to place a double colon between the package and function. This second method has become my preferred practice because it helps me remember what package goes with each function. It can also prevent R hiccups when there are identical function names and R does not know which package to use. Below is an example where I might ask for descriptives from the psych package. Because I have not yet uploaded data, I have hashtagged it out with the ``\#'', making the command inoperable.
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -650,7 +661,7 @@ There are exceptions. One is the \emph{tidyverse} package. Some of my script use
 
 When imported (or simulated) properly, data will appear as an object in the global environment.
 
-In the context of this OER, I will be simulating data in each lesson for immediate use in the lesson. This makes this web-based OER more \emph{portable.} This also means that when working the problems in the chapter we do notneed to (a) write the data to a file or (b) import data from files. Because these are essential skills, I will demonstrate this process here -- starting with simulating data.
+In the context of this OER, I will be simulating data in each lesson for immediate use in the lesson. This makes this web-based OER more \emph{portable.} This also means that when working the problems in the chapter we do not need to (a) write the data to a file or (b) import data from files. Because these are essential skills, I will demonstrate this process here -- starting with simulating data.
 
 At this point, simulating data is beyond the learning goals I have established for the chapter. I do need to include the code so that we get some data. The data I am simulating is used in the \hyperref[oneway]{one-way ANOVA lesson}. The data is from the Tran and Lee \citeyearpar{tran_you_2014} random clinical trial.
 
@@ -757,7 +768,7 @@ COND*    0.09
 Accurate 0.07
 \end{verbatim}
 
-Because ``ID'' is the case ID and COND is the factor (high, low, control), the only variable for which this data is sensible is ``Accurate.'' Nonetheless, this provides an example of how to apply a package's function to a dataset. As we progress through the text we will learn how to manage the data so that we get the specific output we are seeking.
+Because ``ID'' is the case ID and COND is a factor with three discrete levels (high, low, control), the only variable for which this obtaining descriptive statistics is sensible is ``Accurate.'' Nonetheless, this provides an example of how to apply a package's function to a dataset. As we progress through the text we will learn how to manage the data so that we get the specific output we are seeking.
 
 \section{the knitted file}\label{the-knitted-file}
 
@@ -877,10 +888,11 @@ LaTeX equation editor: \url{https://www.codecogs.com/latex/eqneditor.php}
 
 The suggestions for practice in this lesson are foundational for starting work in R. If you struggle with any of these steps, I encourage you to get consultation from a peer, instructor, or a tutor.
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5493}}
-  >{\centering\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2535}}
-  >{\centering\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1972}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5493}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2535}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1972}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Assignment Component
@@ -903,6 +915,7 @@ Points Earned
 8. Demonstration/discussion with a grader. & 5 & \_\_\_\_\_ \\
 \textbf{Totals} & 40 & \_\_\_\_\_ \\
 \end{longtable}
+}
 
 \section{Homeworked Example}\label{homeworked-example}
 
@@ -1312,11 +1325,12 @@ When working with raw data, we begin by inspecting and preparing it for the plan
 
 With these definitions in mind, we will see if R is reading our variables correctly. R will provide the following designations of variables:
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1275}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1373}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.4020}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3333}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1275}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1373}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4020}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3333}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Abbreviation
@@ -1336,15 +1350,17 @@ int & integer & whole numbers (no decimals) & quasi-interval, interval, or ratio
 chr & character & sometimes termed ``string'' variables, these are interpreted as words & NA \\
 Factor & factor & two or more categories; R imposes an alphabetical order; the user can re-specify the order based on the logic of the design & nominal \\
 \end{longtable}
+}
 
 Looking back at the Lui \citeyearpar{lui_racial_2020} article we can determine what the scale of measurement is for each variable and what the corresponding R format for that variable should be:
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.0706}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2235}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.3412}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2471}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1176}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0706}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2235}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3412}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2471}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1176}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Name
@@ -1370,6 +1386,7 @@ Alcohol & Hazardous alcohol use & 10 items, 0-to-4 Likert scaling & quasi-interv
 drProb & Drinking problems & 10 items, 0-to-4 Likert scaling & quasi-interval & numerical \\
 RacEth & Race Ethnicity & 3 categories & nominal & factor \\
 \end{longtable}
+}
 
 We can examine the accuracy with which R interpreted the type of data with the \emph{structure()} command.
 
@@ -1437,7 +1454,7 @@ As we begin to explore the descriptive and distributional characteristics of thi
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{03-Preliminaries_files/figure-latex/unnamed-chunk-10-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{03-Preliminaries_files/figure-latex/unnamed-chunk-10-1.pdf}}
 
 \subsection{Measures of Central Tendency}\label{measures-of-central-tendency}
 
@@ -1502,6 +1519,7 @@ In my simulation of the research vignette, we have no missing values, none-the-l
 
 The middle value in a set of values is the \textbf{median}. The easiest way to calculate the median is to sort the numbers:
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}lc@{}}
 \toprule\noalign{}
 Unsorted & Sorted \\
@@ -1511,6 +1529,7 @@ Unsorted & Sorted \\
 \endlastfoot
 2, 3, 2, 1, 5, & 1, 2, 2, 3, 5 \\
 \end{longtable}
+}
 
 And select the middle value. Because we have an odd number of values (\emph{N} = 5), our median is 2. If we had an even number of values, we would take the average of the middle two numbers.
 
@@ -1614,7 +1633,7 @@ In our research vignette, the mean (1.81) is higher than the median (1.75) is hi
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{03-Preliminaries_files/figure-latex/unnamed-chunk-20-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{03-Preliminaries_files/figure-latex/unnamed-chunk-20-1.pdf}}
 
 \section{Variability}\label{variability}
 
@@ -2261,9 +2280,9 @@ For a streamlined presentation, let me create a df with three, continuously scal
 
 Skew and kurtosis are indicators of non-normality. Skew refers to the degree to which the data is symmetrical. In the figure below, the symmetrical distribution in the center (the black line) has no apparent evidence of skew. In contrast, the red figure whose curve (representing a majority of observations) in the left-most part of the graph (with the tail pulling to the right) is positively skewed; the blue figure whose curve (representing a majority of cases) is in the right-most part of the graph (with the tail pulling to the left) is negatively skewed.
 
-\includegraphics{03-Preliminaries_files/figure-latex/unnamed-chunk-48-1.pdf} Kurtosis refers to the degree to which the distribution of data is flat or peaked. Mesokurtic distributions are considered to be closest to normal. Leptokurtic distributions are peaked and platykurtic distributions are flat. As we will learn as we progress, visual observation of data is a legitimate component in evaluating skew and kurtosis.
+\pandocbounded{\includegraphics[keepaspectratio]{03-Preliminaries_files/figure-latex/unnamed-chunk-48-1.pdf}} Kurtosis refers to the degree to which the distribution of data is flat or peaked. Mesokurtic distributions are considered to be closest to normal. Leptokurtic distributions are peaked and platykurtic distributions are flat. As we will learn as we progress, visual observation of data is a legitimate component in evaluating skew and kurtosis.
 
-\includegraphics{03-Preliminaries_files/figure-latex/unnamed-chunk-49-1.pdf} There have been numerous approaches to calculating and interpreting skew and kurtosis. Consequently, different statistics packages calculate skew and kurtosis differently. The \emph{psych} package (a go-to-for a variety of tasks) offers three different options for calculating skew and kurtosis. These are specified in the script as ``type=\#'' (i.e., 1, 2, or 3 {[}the default{]}). Revelle \citeyearpar{revelle_introduction_2021} refers readers to Joanes and Gill's \citeyearpar{joanes_comparing_1998} article for detailed information about each. A very helpful resource to understand skew, kurtosis, and its interpretation is found in chapter four (Data Preparation and Psychometrics Review) of Kline's \citeyearpar{kline_data_2016} SEM text is helpful in the interpretation of skew and kurtosis. Summarizing by simulation studies for structural equation modeling (i.e., multivariate statistics that are generally characterized as large sample studies using maximum likelihood estimation), Kline suggested that \emph{type=1} skew values greater than the absolute value of 3.0 are ``severely'' skewed. Regarding \emph{type=1} kurtosis, Kline noted the literature has suggested that values from 8.0 to 20.0 have been described as severely kurtotic. As an interpretive framework, Kline suggested that absolute values greater than 10.0 are problematic and values greater than 20 are serious. He added that this rule-of-thumb errs on the conservative side.
+\pandocbounded{\includegraphics[keepaspectratio]{03-Preliminaries_files/figure-latex/unnamed-chunk-49-1.pdf}} There have been numerous approaches to calculating and interpreting skew and kurtosis. Consequently, different statistics packages calculate skew and kurtosis differently. The \emph{psych} package (a go-to-for a variety of tasks) offers three different options for calculating skew and kurtosis. These are specified in the script as ``type=\#'' (i.e., 1, 2, or 3 {[}the default{]}). Revelle \citeyearpar{revelle_introduction_2021} refers readers to Joanes and Gill's \citeyearpar{joanes_comparing_1998} article for detailed information about each. A very helpful resource to understand skew, kurtosis, and its interpretation is found in chapter four (Data Preparation and Psychometrics Review) of Kline's \citeyearpar{kline_data_2016} SEM text is helpful in the interpretation of skew and kurtosis. Summarizing by simulation studies for structural equation modeling (i.e., multivariate statistics that are generally characterized as large sample studies using maximum likelihood estimation), Kline suggested that \emph{type=1} skew values greater than the absolute value of 3.0 are ``severely'' skewed. Regarding \emph{type=1} kurtosis, Kline noted the literature has suggested that values from 8.0 to 20.0 have been described as severely kurtotic. As an interpretive framework, Kline suggested that absolute values greater than 10.0 are problematic and values greater than 20 are serious. He added that this rule-of-thumb errs on the conservative side.
 
 The \emph{psych::describe} specification of ``type=1'' results in the \emph{skew index} and \emph{kurtosis index}. For simplicity sake, I will refer to this specific variation of skew and kutosis as ``type=1.'' This is a very quick way to obtain initial values.
 
@@ -2349,6 +2368,7 @@ Statisticians have noted that these standardized values are quite sensitive to s
 
 Comparing the skewness and kurtosis type=1 values to the skew.2SE and kurt.2SE values, we can see the interpretive challenges.
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}lcccc@{}}
 \toprule\noalign{}
 Variable & skewness & skew.2SE & kurtosis & kurt.2SE \\
@@ -2360,6 +2380,7 @@ nAff & 0.575 & 3.141*** & -0.176 & -0.481 \\
 mAggr & 0.926 & 5.059*** & 0.575 & 1.572** \\
 drProb & 0.783 & 4.278*** & -0.168 & -0.460 \\
 \end{longtable}
+}
 
 Values in the ``skewness'' column are concerning when they are exceed the absolute value of 3.0; none are. Values in the ``skew.2SE'' column are statistically significant at \(p < .001\) when they exceed 1.65. Here, the two approaches to interpreting skew both suggest positive skew (i.e., heavy distribution in the left with a long tail to the right), but only the ``skew.2SE'' results suggest that the degree of skewness is significant/concerning.
 
@@ -2580,7 +2601,7 @@ To provide a simple demonstration this, I will use our df with the three continu
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{03-Preliminaries_files/figure-latex/unnamed-chunk-59-1.pdf} What do we observe?
+\pandocbounded{\includegraphics[keepaspectratio]{03-Preliminaries_files/figure-latex/unnamed-chunk-59-1.pdf}} What do we observe?
 
 \begin{itemize}
 \tightlist
@@ -2709,10 +2730,11 @@ Use data for which you have permission and access. This could be IRB approved da
 
 Regardless which option(s) you chose, use the elements in the grading rubrics to guide you through the practice. Worked examples are provided in the \href{\%7B\#woRked\%7D}{Appendix}.
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5833}}
-  >{\centering\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2083}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2083}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5833}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2083}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2083}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Working the problem with R and R packages
@@ -2733,11 +2755,13 @@ Points Earned
 6. Explanation/discussion with a grader & 5 & \_\_\_\_\_\_\_ \\
 **Totals & 22 & \_\_\_\_\_\_\_ \\
 \end{longtable}
+}
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5676}}
-  >{\centering\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2297}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2027}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5676}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2297}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2027}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Hand Calculations
@@ -2762,6 +2786,7 @@ Points Earned
 8. Calculate value of correlation coefficient. & 2 & \_\_\_\_\_\_\_ \\
 \textbf{Totals} & 26 & \_\_\_\_\_\_\_ \\
 \end{longtable}
+}
 
 \section{Homeworked Example}\label{homeworked-example-1}
 
@@ -2838,7 +2863,7 @@ MyContribution    -0.55 0.08
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{03-Preliminaries_files/figure-latex/unnamed-chunk-129-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{03-Preliminaries_files/figure-latex/unnamed-chunk-129-1.pdf}}
 
 \subsubsection*{Produce an apaTables matrix}\label{produce-an-apatables-matrix}
 
@@ -3425,7 +3450,7 @@ The \emph{z} distribution is also known as the normal distribution, the bell cur
   99.7\% of the distribution falls within 3 standard deviations of the mean
 \end{itemize}
 
-\includegraphics{04-tOneSample_files/figure-latex/unnamed-chunk-4-1.pdf} \emph{z}-scores are transformations of raw scores, in standard deviation units. Using the following formula, so long as the mean and standard deviation are known, any set of continuously scaled scores can be transformed to a \emph{z}-scores equivalent:
+\pandocbounded{\includegraphics[keepaspectratio]{04-tOneSample_files/figure-latex/unnamed-chunk-4-1.pdf}} \emph{z}-scores are transformations of raw scores, in standard deviation units. Using the following formula, so long as the mean and standard deviation are known, any set of continuously scaled scores can be transformed to a \emph{z}-scores equivalent:
 
 \[z=\frac{X-\bar{X}}{s}\] We can rearrange the formula to find what raw score corresponds with the \emph{z}-score.
 
@@ -3554,7 +3579,7 @@ We learn that 9.9 minutes (the mean of the distribution of raw scores) correspon
 
 Next, we examine a \href{https://www.statology.org/z-table/}{table of critical \emph{z} values} where we see that a score of 0.0 corresponds to an area (probability) of .50. The directionality of our table is such that fewer minutes spent with patients are represented on the left (the shaded portion) and more minutes spent with patients are represented on the right (the unshaded portion). Our question asks, what is the probability that a physician spends \emph{at least} 9.9 minutes with a patient (i.e., 9.9 or more minutes) means that we should use the area on the right. Thus, the probability that a physician spends \emph{at least} 9.9 minutes with a patient is 50\%. In this case it is also true that the probability that a physician spends 9.9 minutes or less is also 50\%. This 50/50 result helps make the point that the area under the curve is equal to 1.0.
 
-\includegraphics{04-tOneSample_files/figure-latex/unnamed-chunk-11-1.pdf} We can also obtain the probability value with the \emph{pnorm()} function. We enter the score, the mean, and the standard deviation. As shown below, we can enter them in \emph{z} score formula or from the raw scores.
+\pandocbounded{\includegraphics[keepaspectratio]{04-tOneSample_files/figure-latex/unnamed-chunk-11-1.pdf}} We can also obtain the probability value with the \emph{pnorm()} function. We enter the score, the mean, and the standard deviation. As shown below, we can enter them in \emph{z} score formula or from the raw scores.
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -3611,7 +3636,7 @@ Second we locate the corresponding area under the normal curve. Examining the ta
 [1] 0.007142811
 \end{verbatim}
 
-\includegraphics{04-tOneSample_files/figure-latex/unnamed-chunk-15-1.pdf} There is a .7\% (that is less than 1\%) probability that physicians spend less than 5 minutes with a patient. The inverse (1 - .7) indicates that we can be 99\% confident that patients receive 5 or more minutes with the ICU physician.
+\pandocbounded{\includegraphics[keepaspectratio]{04-tOneSample_files/figure-latex/unnamed-chunk-15-1.pdf}} There is a .7\% (that is less than 1\%) probability that physicians spend less than 5 minutes with a patient. The inverse (1 - .7) indicates that we can be 99\% confident that patients receive 5 or more minutes with the ICU physician.
 
 What about operations at the other end of the curve? What is the probability that a patient receives less than 12 minutes with a physician? Again, we start with the calculation of the \emph{z}-score.
 
@@ -3637,7 +3662,7 @@ The 12 minute mark is 1.05 \emph{SD} above the mean. Checking the \emph{z} table
 [1] 0.1469
 \end{verbatim}
 
-\includegraphics{04-tOneSample_files/figure-latex/unnamed-chunk-18-1.pdf} The probability of a physician spending 12 minutes \emph{or less} with a patient is 85\%; the probability of a physician spending 12 minutes or more with a patient is 15\%.
+\pandocbounded{\includegraphics[keepaspectratio]{04-tOneSample_files/figure-latex/unnamed-chunk-18-1.pdf}} The probability of a physician spending 12 minutes \emph{or less} with a patient is 85\%; the probability of a physician spending 12 minutes or more with a patient is 15\%.
 
 \subsection{Percentiles}\label{percentiles}
 
@@ -3746,7 +3771,7 @@ Stated another way
   \end{itemize}
 \end{itemize}
 
-If our hypothesis is two-sided, then we can spread the 5\% across both tails of the test. Inspecting a table of \emph{z} values shows that \(\pm 1.96\) would be the region of rejection of \(H_0\). In contrast, if the hypothesis is directionless (two-tailed), \(1.64\) would serve as the boundary for the region of rejection and the corresponding \emph{z}-test would require the same sign (+ or -) as the hypothesized tail of the distribution. So long as the hypothesis is consistent with the data, a one-sided test can be more powerful, that is, there is greater probability (defined as area under the curve) for rejecting the \(H_0\), if it is should be rejected. \includegraphics{04-tOneSample_files/figure-latex/unnamed-chunk-21-1.pdf}
+If our hypothesis is two-sided, then we can spread the 5\% across both tails of the test. Inspecting a table of \emph{z} values shows that \(\pm 1.96\) would be the region of rejection of \(H_0\). In contrast, if the hypothesis is directionless (two-tailed), \(1.64\) would serve as the boundary for the region of rejection and the corresponding \emph{z}-test would require the same sign (+ or -) as the hypothesized tail of the distribution. So long as the hypothesis is consistent with the data, a one-sided test can be more powerful, that is, there is greater probability (defined as area under the curve) for rejecting the \(H_0\), if it is should be rejected. \pandocbounded{\includegraphics[keepaspectratio]{04-tOneSample_files/figure-latex/unnamed-chunk-21-1.pdf}}
 
 The formula for a one-sample \emph{z}-test is as follows:
 
@@ -3809,7 +3834,7 @@ The one-sample \emph{t}-test is used to evaluate whether the mean of a sample di
 
 \begin{figure}
 \centering
-\includegraphics{images/ttests/onesample.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={An image of a row with two boxes labeled Condition A (in light blue) and the population mean (in dark blue) to which it is being compared. This represents the use of a one-sample t-test.}]{images/ttests/onesample.jpg}}
 \caption{An image of a row with two boxes labeled Condition A (in light blue) and the population mean (in dark blue) to which it is being compared. This represents the use of a one-sample \emph{t}-test.}
 \end{figure}
 
@@ -3825,7 +3850,7 @@ The following is a proposed workflow for conducting a one-sample \emph{t}-test.
 
 \begin{figure}
 \centering
-\includegraphics{images/ttests/OneSampleWrkFlw.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={A colorful image of a workflow for the one sample t-test}]{images/ttests/OneSampleWrkFlw.jpg}}
 \caption{A colorful image of a workflow for the one sample \emph{t}-test}
 \end{figure}
 
@@ -3868,6 +3893,7 @@ Elliott and colleagues \citeyearpar{elliott_differences_2016} were curious to kn
 
 Because each physician saw a pair of patients (i.e., one Black patient and one White patient), the researchers utilized a paired samples, or dependent \emph{t}-test. This statistical choice was consistent with the element of the research design that controlled for physician effects through matching (and one we will work in a later lesson). Below are the primary findings of the study.
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}llll@{}}
 \toprule\noalign{}
 & Black Patients & White Patients & \\
@@ -3879,6 +3905,7 @@ Category & \emph{Mean}(\emph{SD}) & \emph{Mean}(\emph{SD}) & \emph{p}-value \\
 Verbal skill score (range 0 - 27) & 8.37(3.36) & 8.41(3.21) & 0.958 \\
 Nonverbal skill score (range 0 - 5) & 2.68(.84) & 2.93(.77) & 0.014 \\
 \end{longtable}
+}
 
 In the research vignette Elliott et al. \citeyearpar{elliott_differences_2016} indicated that physician/patient visits lasted between 3 minutes and 40 seconds to 20 minutes and 13 seconds. For the purpose of demonstrating the one sample \emph{t}-test, we might want to ask whether the length of patient visits in this research study were statistically significantly different than patient in the ICU or in palliative care, more broadly. Elliott et al.\citeyearpar{elliott_differences_2016} did not indicate a measure of central tendency (i.e., mean, mode, median) therefore, I will simulate the data by randomly generating 33 numbers with a mean of 8 and a standard deviation of 2.5. I will use \emph{random selection with replacement}, which allows the same number to be selected more than once.
 
@@ -3969,7 +3996,7 @@ Warning: `geom_vline()`: Ignoring `mapping` because `xintercept` was provided.
 Warning: `geom_vline()`: Ignoring `data` because `xintercept` was provided.
 \end{verbatim}
 
-\includegraphics{04-tOneSample_files/figure-latex/unnamed-chunk-29-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{04-tOneSample_files/figure-latex/unnamed-chunk-29-1.pdf}}
 
 Although the histogram is not perfectly normal, we can see at least the suggestion of a normal distribution. With only a sample of 33, I'm encouraged.
 
@@ -3983,7 +4010,7 @@ Another view of our data is with a boxplot. The box captures the middle 50\% of 
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{04-tOneSample_files/figure-latex/unnamed-chunk-30-1.pdf} We can further evaluate normality by obtaining the descriptive statistics with the \emph{describe()} function from the \emph{psych} package.
+\pandocbounded{\includegraphics[keepaspectratio]{04-tOneSample_files/figure-latex/unnamed-chunk-30-1.pdf}} We can further evaluate normality by obtaining the descriptive statistics with the \emph{describe()} function from the \emph{psych} package.
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -4168,7 +4195,7 @@ The value of 3.25 indicates that the test value is approximately more than three
 
 Let's rework the problem in R. We start at the top of the flowchart, evaluating the statistical assumptions.
 
-\includegraphics{images/ttests/OneSampleAssmptns.jpg} All statistical tests have some assumptions about the data. The one-sample \emph{t}-test has three.
+\pandocbounded{\includegraphics[keepaspectratio,alt={The workflow for the one sample t-test highlighting the evaluation of assumptions section}]{images/ttests/OneSampleAssmptns.jpg}} All statistical tests have some assumptions about the data. The one-sample \emph{t}-test has three.
 
 \begin{itemize}
 \tightlist
@@ -4250,7 +4277,7 @@ Now we are ready to calculate the \emph{t}-test, itself.
 
 \begin{figure}
 \centering
-\includegraphics{images/ttests/OneSampleT.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={The workflow for the one sample t-test highlighting the evaluation of assumptions section}]{images/ttests/OneSampleT.jpg}}
 \caption{The workflow for the one sample \emph{t}-test highlighting the evaluation of assumptions section}
 \end{figure}
 
@@ -4355,7 +4382,7 @@ A one-sample \emph{t}-test was used to evaluate whether average amount of time t
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{04-tOneSample_files/figure-latex/unnamed-chunk-42-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{04-tOneSample_files/figure-latex/unnamed-chunk-42-1.pdf}}
 
 Reflecting on these results, I must remind readers that this simulated data that is even further extrapolated. Although ``data'' informed both the amount of time spent by the physicians in the research study and data used as the test value, there are probably many reasons that the test value was not a good choice. For example, even though both contexts were ICU, palliative physicians may have a different standard of care than ICU physicians ``in general.''
 
@@ -4492,10 +4519,11 @@ Using data for which you have permission and access (e.g., IRB approved data you
 
 Regardless which option(s) you chose, use the elements in the grading rubric to guide you through the practice.
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5616}}
-  >{\centering\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2466}}
-  >{\centering\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1918}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5616}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2466}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1918}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Working the problem with R and R packages
@@ -4517,11 +4545,13 @@ Points Earned
 7. Explanation to grader & 5 & \_\_\_\_\_ \\
 \textbf{Totals} & 35 & \_\_\_\_\_ \\
 \end{longtable}
+}
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5753}}
-  >{\centering\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2192}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2055}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5753}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2192}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2055}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Hand Calculations
@@ -4545,6 +4575,7 @@ Points Earned
 9. Calculate the effect size (i.e., Cohen's \emph{d} associated with your \emph{t}-test & 2 & \_\_\_\_\_ \\
 \textbf{Totals} & 24 & \_\_\_\_\_ \\
 \end{longtable}
+}
 
 \section{Homeworked Example}\label{homeworked-example-2}
 
@@ -4747,7 +4778,7 @@ A one-sample \emph{t}-test was used to evaluate whether the \emph{overall instru
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{04-tOneSample_files/figure-latex/unnamed-chunk-104-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{04-tOneSample_files/figure-latex/unnamed-chunk-104-1.pdf}}
 
 \subsubsection*{Conduct power analyses to determine the power of the current study and a recommended sample size}\label{conduct-power-analyses-to-determine-the-power-of-the-current-study-and-a-recommended-sample-size}
 
@@ -5100,7 +5131,7 @@ The independent samples \emph{t}-test assesses whether the population mean of th
 
 \begin{figure}
 \centering
-\includegraphics{images/ttests/conditions_paired.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={An image of a row with two boxes labeled Condition A (in light blue) and Condition B (in dark blue). This represents the use of an independent samples t-test to compare across conditions.}]{images/ttests/conditions_paired.jpg}}
 \caption{An image of a row with two boxes labeled Condition A (in light blue) and Condition B (in dark blue). This represents the use of an independent samples \emph{t}-test to compare across conditions.}
 \end{figure}
 
@@ -5112,7 +5143,7 @@ The comparison of two means is especially evident in the numerator of the formul
 
 The following is a proposed workflow for conducting a independent samples \emph{t}-test.
 
-\includegraphics{images/ttests/IndSampleWrkFlw.jpg} If the data meets the assumptions associated with the research design (e.g., independence of observations and a continuously scaled metric), these are the steps for the analysis of an independent samples \emph{t}-test:
+\pandocbounded{\includegraphics[keepaspectratio,alt={A colorful image of a workflow for the one sample t-test}]{images/ttests/IndSampleWrkFlw.jpg}} If the data meets the assumptions associated with the research design (e.g., independence of observations and a continuously scaled metric), these are the steps for the analysis of an independent samples \emph{t}-test:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -5151,6 +5182,7 @@ Elliott and colleagues \citeyearpar{elliott_differences_2016} were curious to kn
 
 Because each physician saw a pair of patients (i.e., one Black patient and one White patient), the researchers utilized a paired samples, or dependent \emph{t}-test. This statistical choice was consistent with the element of the research design that controlled for physician effects through matching. Below are the primary findings of the study.
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}llll@{}}
 \toprule\noalign{}
 & Black Patients & White Patients & \\
@@ -5162,6 +5194,7 @@ Category & \emph{Mean}(\emph{SD}) & \emph{Mean}(\emph{SD}) & \emph{p}-value \\
 Verbal skill score (range 0 - 27) & 8.37(3.36) & 8.41(3.21) & 0.958 \\
 Nonverbal skill score (range 0 - 5) & 2.68(.84) & 2.93(.77) & 0.014 \\
 \end{longtable}
+}
 
 Although their design was more sophisticated (and, therefore, required the paired samples \emph{t}-test), Elliott et al. \citeyearpar{elliott_differences_2016} could have simply compared the outcome variables (e.g., verbal and nonverbal communication) as a function of their dichotomous variable, patient race (Black, White).
 
@@ -5273,7 +5306,7 @@ I am also fond of plotting each case with the command, \emph{add = ``jitter''}. 
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{05-tIndSample_files/figure-latex/unnamed-chunk-10-1.pdf} The box of the boxplot covers the middle 50\% (the interquartile range). The horizontal line is the median. The whiskers represent three standard deviations above and below the mean. Any dots are outliers.
+\pandocbounded{\includegraphics[keepaspectratio]{05-tIndSample_files/figure-latex/unnamed-chunk-10-1.pdf}} The box of the boxplot covers the middle 50\% (the interquartile range). The horizontal line is the median. The whiskers represent three standard deviations above and below the mean. Any dots are outliers.
 
 \section{\texorpdfstring{Working the Independent Samples \emph{t}-Test (by hand)}{Working the Independent Samples t-Test (by hand)}}\label{working-the-independent-samples-t-test-by-hand}
 
@@ -5499,7 +5532,7 @@ With an eye on our data, we can begin to explore the statistical assumptions ass
 
 \begin{figure}
 \centering
-\includegraphics{images/ttests/IndSampleAssmptns.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={The workflow for the one sample t-test highlighting the evaluation of assumptions section}]{images/ttests/IndSampleAssmptns.jpg}}
 \caption{The workflow for the one sample \emph{t}-test highlighting the evaluation of assumptions section}
 \end{figure}
 
@@ -5689,7 +5722,7 @@ We are ready to compute the independent samples \emph{t}-test.
 
 \begin{figure}
 \centering
-\includegraphics{images/ttests/IntSampT.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={A colorful image of a workflow for the paired samples t-test focusing on the computation of the t-test}]{images/ttests/IntSampT.jpg}}
 \caption{A colorful image of a workflow for the paired samples \emph{t}-test focusing on the computation of the t-test}
 \end{figure}
 
@@ -5850,7 +5883,7 @@ Next, we update the earlier boxplot code with the results from our statistical a
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{05-tIndSample_files/figure-latex/unnamed-chunk-27-1.pdf} Between the \emph{rstatix} and \emph{ggpubr} tools, there is a great deal of flexibility in creating figures. Determining which figure is best will likely depend on your outlet, your audience, your goals, and your personal preferences. For example, a print journal might prefer a black-and-white figure (with no fill in the boxes). This is accomplished easily enough by removing (or, hashtagging out) the ``color'' and ``palette'' arguments.
+\pandocbounded{\includegraphics[keepaspectratio]{05-tIndSample_files/figure-latex/unnamed-chunk-27-1.pdf}} Between the \emph{rstatix} and \emph{ggpubr} tools, there is a great deal of flexibility in creating figures. Determining which figure is best will likely depend on your outlet, your audience, your goals, and your personal preferences. For example, a print journal might prefer a black-and-white figure (with no fill in the boxes). This is accomplished easily enough by removing (or, hashtagging out) the ``color'' and ``palette'' arguments.
 
 \section{\texorpdfstring{Power in Independent Samples \emph{t}-tests}{Power in Independent Samples t-tests}}\label{power-in-independent-samples-t-tests}
 
@@ -6002,10 +6035,11 @@ Using data for which you have permission and access (e.g., IRB approved data you
 
 Regardless which option(s) you chose, use the elements in the grading rubric to guide you through the practice.
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5493}}
-  >{\centering\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2535}}
-  >{\centering\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1972}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5493}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2535}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1972}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Assignment Component
@@ -6027,11 +6061,13 @@ Points Earned
 7. Explanation to grader & 5 & \_\_\_\_\_ \\
 \textbf{Totals} & 35 & \_\_\_\_\_ \\
 \end{longtable}
+}
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5753}}
-  >{\centering\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2192}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2055}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5753}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2192}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2055}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Hand Calculations
@@ -6056,6 +6092,7 @@ Points Earned
 10. Assemble the results into a statistical string & 4 & \_\_\_\_\_ \\
 \textbf{Totals} & 32 & \_\_\_\_\_ \\
 \end{longtable}
+}
 
 \section{Homeworked Example}\label{homeworked-example-3}
 
@@ -6225,7 +6262,7 @@ For fun (not required), let's produce a pairs.panels.
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{05-tIndSample_files/figure-latex/unnamed-chunk-76-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{05-tIndSample_files/figure-latex/unnamed-chunk-76-1.pdf}}
 
 We can see that we'll have more CPY students than ORG students. Although our kurtosis was below \textbar10\textbar{} our distribution looks negatively skewed, with the majority of the scores being on the high end of the scale.
 
@@ -6349,7 +6386,7 @@ And now a figure.
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{05-tIndSample_files/figure-latex/unnamed-chunk-81-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{05-tIndSample_files/figure-latex/unnamed-chunk-81-1.pdf}}
 
 \subsubsection*{Conduct power analyses to determine the power of the current study and a recommended sample size}\label{conduct-power-analyses-to-determine-the-power-of-the-current-study-and-a-recommended-sample-size-1}
 
@@ -6670,7 +6707,7 @@ There are a couple of typical use cases for the paired samples \emph{t}-test. Re
 
 \begin{figure}
 \centering
-\includegraphics{images/ttests/prepost_paired.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={An image of a row with three boxes: pre-test (in blue), intervention or exposure to stimulus (in light red), post-test (in blue) representing the use of a paired samples t-test in a repeated measures design}]{images/ttests/prepost_paired.jpg}}
 \caption{An image of a row with three boxes: pre-test (in blue), intervention or exposure to stimulus (in light red), post-test (in blue) representing the use of a paired samples \emph{t}-test in a repeated measures design}
 \end{figure}
 
@@ -6678,7 +6715,7 @@ A second common use is the assessment of a research participant in two competing
 
 \begin{figure}
 \centering
-\includegraphics{images/ttests/conditions_paired.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={An image of a row with two boxes labeled Condition A in light blue) and Condition B (in dark blue). This represents the use of a paired samples t-test to compare across conditions}]{images/ttests/conditions_paired.jpg}}
 \caption{An image of a row with two boxes labeled Condition A in light blue) and Condition B (in dark blue). This represents the use of a paired samples \emph{t}-test to compare across conditions}
 \end{figure}
 
@@ -6692,7 +6729,7 @@ The following is a proposed workflow for conducting the paired samples \emph{t}-
 
 \begin{figure}
 \centering
-\includegraphics{images/ttests/PairedSampleWrkFlw.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={A colorful image of a workflow for the paired samples t-test}]{images/ttests/PairedSampleWrkFlw.jpg}}
 \caption{A colorful image of a workflow for the paired samples \emph{t}-test}
 \end{figure}
 
@@ -6733,6 +6770,7 @@ Elliott and colleagues \citeyearpar{elliott_differences_2016} were curious to kn
 
 Because each physician saw a pair of patients (i.e., one Black patient and one White patient), the researchers utilized a paired samples, or dependent \emph{t}-test. This statistical choice was consistent with the element of the research design that controlled for physician effects through matching patients on critical characteristics. Below are the primary findings of the study.
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}llll@{}}
 \toprule\noalign{}
 & Black Patients & White Patients & \\
@@ -6744,6 +6782,7 @@ Category & \emph{Mean}(\emph{SD}) & \emph{Mean}(\emph{SD}) & \emph{p}-value \\
 Verbal skill score (range 0 - 27) & 8.37(3.36) & 8.41(3.21) & 0.958 \\
 Nonverbal skill score (range 0 - 5) & 2.68(.84) & 2.93(.77) & 0.014 \\
 \end{longtable}
+}
 
 The primary analysis utilized by Elliott and colleagues \citeyearpar{elliott_differences_2016} was the paired samples \emph{t}-test. We will replicate that exact analysis with simulated data.
 
@@ -6877,7 +6916,7 @@ Especially unique about this function is that the lines connect the scores of ea
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{06-tPairedSamples_files/figure-latex/unnamed-chunk-7-1.pdf} The box of the boxplot covers the middle 50\% (the interquartile range). The horizontal line is the median. The whiskers represent three standard deviations above and below the mean. Any dots beyond the whiskers are outliers.
+\pandocbounded{\includegraphics[keepaspectratio]{06-tPairedSamples_files/figure-latex/unnamed-chunk-7-1.pdf}} The box of the boxplot covers the middle 50\% (the interquartile range). The horizontal line is the median. The whiskers represent three standard deviations above and below the mean. Any dots beyond the whiskers are outliers.
 
 \section{\texorpdfstring{Working the Paired Samples \emph{t}-Test (by hand)}{Working the Paired Samples t-Test (by hand)}}\label{working-the-paired-samples-t-test-by-hand}
 
@@ -7132,7 +7171,7 @@ Let's rework the problem in R. We start at the top of the flowchart, evaluating 
 
 With an eye on our data, we can begin to explore the statistical assumptions associated with the paired samples \emph{t}-test. Here's where we are in the workflow:
 
-\includegraphics{images/ttests/PairedAssmptns.jpg} All statistical tests have some assumptions about the data. The paired-samples \emph{t}-test has three:
+\pandocbounded{\includegraphics[keepaspectratio,alt={A colorful image of a workflow for the paired samples t-test highlighting the portion focused on assumptions}]{images/ttests/PairedAssmptns.jpg}} All statistical tests have some assumptions about the data. The paired-samples \emph{t}-test has three:
 
 \begin{itemize}
 \tightlist
@@ -7222,7 +7261,7 @@ We are ready to compute the paired samples \emph{t}-test.
 
 \begin{figure}
 \centering
-\includegraphics{images/ttests/PairedT.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={A colorful image of a workflow for the paired samples t-test}]{images/ttests/PairedT.jpg}}
 \caption{A colorful image of a workflow for the paired samples \emph{t}-test}
 \end{figure}
 
@@ -7430,7 +7469,7 @@ Next, we create boxplot code with the long form of our data:
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{06-tPairedSamples_files/figure-latex/unnamed-chunk-28-1.pdf} The tools available offer a great deal of flexibility. Determining which figure is best will likely depend on your outlet, your audience, and your personal preferences. For example, a print journal might prefer a black-and-white figure (with no fill in the boxes). This is accomplished easily enough by removing (or, hashtagging out) the ``fill = PtRace'' argument.
+\pandocbounded{\includegraphics[keepaspectratio]{06-tPairedSamples_files/figure-latex/unnamed-chunk-28-1.pdf}} The tools available offer a great deal of flexibility. Determining which figure is best will likely depend on your outlet, your audience, and your personal preferences. For example, a print journal might prefer a black-and-white figure (with no fill in the boxes). This is accomplished easily enough by removing (or, hashtagging out) the ``fill = PtRace'' argument.
 
 \section{\texorpdfstring{Power in Paired Samples \emph{t}-Tests}{Power in Paired Samples t-Tests}}\label{power-in-paired-samples-t-tests}
 
@@ -7593,10 +7632,11 @@ Using data for which you have permission and access (e.g., IRB approved data you
 
 Regardless which option(s) you chose, use the elements in the grading rubric to guide you through the practice.
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5493}}
-  >{\centering\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2535}}
-  >{\centering\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1972}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5493}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2535}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1972}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Assignment Component
@@ -7618,11 +7658,13 @@ Points Earned
 7. Explanation to grader & 5 & \_\_\_\_\_ \\
 \textbf{Totals} & 35 & \_\_\_\_\_ \\
 \end{longtable}
+}
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5833}}
-  >{\centering\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2083}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2083}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5833}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2083}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2083}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Hand Calculations
@@ -7647,6 +7689,7 @@ Points Earned
 10. Assemble the results into a statistical string & 4 & \\
 \textbf{Totals* } & 28 & \\
 \end{longtable}
+}
 
 \section{Homeworked Example}\label{homeworked-example-4}
 
@@ -7819,7 +7862,7 @@ Although not required in the formal test of instructions, a \emph{pairs panel} o
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{06-tPairedSamples_files/figure-latex/unnamed-chunk-80-1.pdf} Visual inspection of the distributions of the specific course variables were negatively skewed, with values clustered at the high end of the course evaluation ratings. However, the distribution for the DIFF variable seems relatively normal (although maybe a bit leptokurtic). This is consistent with the statistically significant Shapiro-Wilk test.
+\pandocbounded{\includegraphics[keepaspectratio]{06-tPairedSamples_files/figure-latex/unnamed-chunk-80-1.pdf}} Visual inspection of the distributions of the specific course variables were negatively skewed, with values clustered at the high end of the course evaluation ratings. However, the distribution for the DIFF variable seems relatively normal (although maybe a bit leptokurtic). This is consistent with the statistically significant Shapiro-Wilk test.
 
 Before moving forward, I want to capture my analysis of assumptions:
 
@@ -7977,7 +8020,7 @@ Next, we create boxplot:
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{06-tPairedSamples_files/figure-latex/unnamed-chunk-86-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{06-tPairedSamples_files/figure-latex/unnamed-chunk-86-1.pdf}}
 
 \subsubsection*{Conduct power analyses to determine the power of the current study and a recommended sample size}\label{conduct-power-analyses-to-determine-the-power-of-the-current-study-and-a-recommended-sample-size-2}
 
@@ -8344,7 +8387,7 @@ The packages used in this lesson are embedded in this code. When the hashtags ar
 
 The following is a proposed workflow for conducting a one-way ANOVA.
 
-\includegraphics{images/oneway/OnewayWrkFlw.jpg} Utilizing one-way ANOVA involves the following steps:
+\pandocbounded{\includegraphics[keepaspectratio,alt={A colorful image of a workflow for the one-way ANOVA}]{images/oneway/OnewayWrkFlw.jpg}} Utilizing one-way ANOVA involves the following steps:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -8387,11 +8430,12 @@ The \emph{exceptionalizing racial stereotype} is microaggression framed as inter
 
 The one-way ANOVA examples we are simulating represent the post-only design which investigated three levels of the exceptionalizing stereotype in a sample of Asian American participants. This experimental design involved a confederate (posing as a peer) whose parting comment fell into the low racial loading, high racial loading, or control conditions.
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2388}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1791}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2687}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3134}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2388}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1791}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2687}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3134}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 COND
@@ -8410,6 +8454,7 @@ Post-test Observation
 \textbf{High} racial loading (\emph{n} = 23) & Random & Yes: ``Nice talking to you. You speak English well for an Asian.'' & \textbf{Accurate} \\
 \textbf{Control} (\emph{n} = 23) & Random & No: ``Nice talking to you.'' & \textbf{Accurate} \\
 \end{longtable}
+}
 
 In the article, the one-way ANOVA is a relatively smaller focus. In fact, Tran and Lee \citeyearpar{tran_you_2014} reported results from two ANOVAs and 4 ANCOVAs, using a pre-test as a covariate. A preprint of their article is available \href{https://pdfs.semanticscholar.org/4146/b528961c041de317c6a4c699f12fc5a4bc22.pdf?_ga=2.179078439.2028716028.1610939782-1660125104.1610939782}{here}. If you are interested in this topic, I highly encourage you to review the more complex analyses and their results.
 
@@ -8668,7 +8713,7 @@ Graphing data is a best practice for early exploration and inspection of the dat
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{07-OnewayANOVA_files/figure-latex/unnamed-chunk-15-1.pdf} In boxplots the center value is the median. The box spans the \emph{interquartile range} and ranges from the 25th to the 75th percentile. The whiskers cover 1.5 times the interquartile range. When this does not capture the entire range, outliers are represented with dots.
+\pandocbounded{\includegraphics[keepaspectratio]{07-OnewayANOVA_files/figure-latex/unnamed-chunk-15-1.pdf}} In boxplots the center value is the median. The box spans the \emph{interquartile range} and ranges from the 25th to the 75th percentile. The whiskers cover 1.5 times the interquartile range. When this does not capture the entire range, outliers are represented with dots.
 
 From both the boxplot and the linegraph with error bars, we can see that participants in the low racial loading condition have the highest accuracy ratings. This is followed by the control and then high racial loading conditions. Are these differences statistically significant? This is why we need the one-way ANOVA.
 
@@ -8702,13 +8747,13 @@ Navarro \citeyearpar{navarro_book_2020} offers a set of useful figures to compar
 
 \begin{figure}
 \centering
-\includegraphics{07-OnewayANOVA_files/figure-latex/unnamed-chunk-16-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio,alt={\label{fig:unnamed-chunk-16}Graphical illustration of ``between groups'' variation}]{07-OnewayANOVA_files/figure-latex/unnamed-chunk-16-1.pdf}}
 \caption{\label{fig:unnamed-chunk-16}Graphical illustration of ``between groups'' variation}
 \end{figure}
 
 \begin{figure}
 \centering
-\includegraphics{07-OnewayANOVA_files/figure-latex/unnamed-chunk-17-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio,alt={\label{fig:unnamed-chunk-17}Graphical illustration of ``within groups'' variation}]{07-OnewayANOVA_files/figure-latex/unnamed-chunk-17-1.pdf}}
 \caption{\label{fig:unnamed-chunk-17}Graphical illustration of ``within groups'' variation}
 \end{figure}
 
@@ -9327,11 +9372,12 @@ Rules of the game:
 
 Knowing only two of the values, challenge yourself to complete the rest of the table. Before looking at the answers (below), try to the fill in the blanks based in the table based on what we have learned so far.
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1184}}
-  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2632}}
-  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
-  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3684}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1184}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2632}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3684}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Game
@@ -9349,16 +9395,18 @@ Residual (df, \(df_T - df_M\))
 SS & 39.678(89) & 9.432(2) & \_\_\_\_\_\_ \\
 MS & NA & \_\_\_\_\_\_ & \_\_\_\_\_\_ \\
 \end{longtable}
+}
 
 \(F = MS_{M}/MS_{R}\) = \_\_\_\_\_\_
 
 \textbf{DON'T PEEK! TRY TO DO THE CALCULATIONS IN THE ``SOURCE TABLE GAMES'' EXERCISE BEFORE LOOKING AT THESE ANSWERS}
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1184}}
-  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2632}}
-  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
-  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3684}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1184}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2632}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3684}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Answers
@@ -9376,6 +9424,7 @@ Residual (df, \(df_T - df_M\))
 SS & 39.678(89) & 9.432(2) & 30.247(87) \\
 MS & NA & 4.716` & 0.348 \\
 \end{longtable}
+}
 
 \(F = MS_{M}/MS_{R}\) = 13.566
 
@@ -9403,7 +9452,7 @@ Let's rework the problem in R. We start at the top of the flowchart, evaluating 
 
 \begin{figure}
 \centering
-\includegraphics{images/oneway/OnewayWrkFlw_Asmptns.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={An image of the workflow for one-way ANOVA, showing that we are at the beginning: evaluating the potential violation of the assumptions.}]{images/oneway/OnewayWrkFlw_Asmptns.jpg}}
 \caption{An image of the workflow for one-way ANOVA, showing that we are at the beginning: evaluating the potential violation of the assumptions.}
 \end{figure}
 
@@ -9540,7 +9589,7 @@ Although that model (a regression model) has information about our primary stati
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{07-OnewayANOVA_files/figure-latex/unnamed-chunk-45-1.pdf} We can also use the model in a Shapiro-Wilk test. As before, we want a non-significant result.
+\pandocbounded{\includegraphics[keepaspectratio]{07-OnewayANOVA_files/figure-latex/unnamed-chunk-45-1.pdf}} We can also use the model in a Shapiro-Wilk test. As before, we want a non-significant result.
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -9641,7 +9690,7 @@ Having met all the assumptions, we are now ready to calculate the omnibus \(F\) 
 
 \begin{figure}
 \centering
-\includegraphics{images/oneway/OnewayWrkFlw_omnibus.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={An image of the workflow for one-way ANOVA, showing that we are at the stage of computing the omnibus ANOVA.}]{images/oneway/OnewayWrkFlw_omnibus.jpg}}
 \caption{An image of the workflow for one-way ANOVA, showing that we are at the stage of computing the omnibus ANOVA.}
 \end{figure}
 
@@ -9751,7 +9800,7 @@ A very common follow-up to the omnibus test from a one-way ANOVA is to conduct p
 
 \begin{figure}
 \centering
-\includegraphics{images/oneway/OnewayWrkFlw_phoc.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={An image of the workflow for one-way ANOVA, showing that we are at the stage of following a statistically significant omnibus F test and are now conducting post hoc comparisons.}]{images/oneway/OnewayWrkFlw_phoc.jpg}}
 \caption{An image of the workflow for one-way ANOVA, showing that we are at the stage of following a statistically significant omnibus F test and are now conducting post hoc comparisons.}
 \end{figure}
 
@@ -9815,7 +9864,7 @@ Below is an augmentation of the figure that appeared at the beginning of the cha
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{07-OnewayANOVA_files/figure-latex/unnamed-chunk-56-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{07-OnewayANOVA_files/figure-latex/unnamed-chunk-56-1.pdf}}
 
 Although it would not make a difference in this research vignette, the LSD (least significant differences) method is commonly used for controlling Type I error in the follow-up to a one-way ANOVA. The LSD method is appropriate in the one-way ANOVA scenario when there are only three levels in the factor. In this case, Green and Salkind \citeyearpar{green_using_2017} have suggested that alpha could be retained at the alpha level for the ``family'' (\(\alpha_{family}\)), which is conventionally \(p = .05\) and used both to evaluate the omnibus and, so long as they don't exceed three in number, the planned or pairwise comparisons that follow.
 
@@ -9825,7 +9874,7 @@ Another option for follow-up to a significant omnibus test is to evaluate \emph{
 
 \begin{figure}
 \centering
-\includegraphics{images/oneway/OnewayWrkFlw_planned.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={An image of the workflow for one-way ANOVA, showing that we are at the following up to a significant omnibus F by conducting planned comparisons}]{images/oneway/OnewayWrkFlw_planned.jpg}}
 \caption{An image of the workflow for one-way ANOVA, showing that we are at the following up to a significant omnibus F by conducting planned comparisons}
 \end{figure}
 
@@ -9891,7 +9940,7 @@ Below is an augmentation of the figure that appeared at the beginning of the cha
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{07-OnewayANOVA_files/figure-latex/unnamed-chunk-58-1.pdf} In this particular research vignette, I probably would not compute nor report the non-orthogonal option. The statistically significant difference pattern from the post hoc pairwise comparisons (Option 1) was straightforward. Using the non-orthogonal planned comparisons to aid in the control of Type I error way (a) does not change the result (i.e., does not increase the power) and (b) provides a less complete picture of the results.
+\pandocbounded{\includegraphics[keepaspectratio]{07-OnewayANOVA_files/figure-latex/unnamed-chunk-58-1.pdf}} In this particular research vignette, I probably would not compute nor report the non-orthogonal option. The statistically significant difference pattern from the post hoc pairwise comparisons (Option 1) was straightforward. Using the non-orthogonal planned comparisons to aid in the control of Type I error way (a) does not change the result (i.e., does not increase the power) and (b) provides a less complete picture of the results.
 
 \subsubsection{OPTION \#3: Orthogonal planned contrasts}\label{option-3-orthogonal-planned-contrasts}
 
@@ -10086,7 +10135,7 @@ Polynomial contrasts let us see if there is a linear (or curvilinear) pattern to
 
 \begin{figure}
 \centering
-\includegraphics{images/oneway/OnewayWrkFlw_poly.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={An image of the workflow for one-way ANOVA, showing that we are at the following up to a significant omnibus F by assessing for a polynomial trend}]{images/oneway/OnewayWrkFlw_poly.jpg}}
 \caption{An image of the workflow for one-way ANOVA, showing that we are at the following up to a significant omnibus F by assessing for a polynomial trend}
 \end{figure}
 
@@ -10294,7 +10343,7 @@ Results of the omnibus ANOVA indicated a significant effect of COND on accuracy 
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{07-OnewayANOVA_files/figure-latex/unnamed-chunk-69-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{07-OnewayANOVA_files/figure-latex/unnamed-chunk-69-1.pdf}}
 
 \section{Power Analysis}\label{power-analysis}
 
@@ -10487,10 +10536,11 @@ Using data for which you have permission and access (e.g., IRB approved data you
 
 Regardless which option(s) you chose, use the elements in the grading rubric to guide you through the practice.
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5493}}
-  >{\centering\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2535}}
-  >{\centering\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1972}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5493}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2535}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1972}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Assignment Component
@@ -10514,11 +10564,13 @@ Points Earned
 9. Explanation to grader. & 5 & \_\_\_\_\_ \\
 \textbf{Totals} & 40 & \_\_\_\_\_ \\
 \end{longtable}
+}
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5753}}
-  >{\centering\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2192}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2055}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5753}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2192}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2055}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Hand Calculations
@@ -10543,6 +10595,7 @@ Points Earned
 10. Assemble the results into a statistical string. & 4 & \_\_\_\_\_ \\
 \textbf{Totals} & 28 & \_\_\_\_\_ \\
 \end{longtable}
+}
 
 \section{Homeworked Example}\label{homeworked-example-5}
 
@@ -10646,7 +10699,7 @@ Although the assignment doesn't require it, I will make a quick plot to provide 
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{07-OnewayANOVA_files/figure-latex/unnamed-chunk-157-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{07-OnewayANOVA_files/figure-latex/unnamed-chunk-157-1.pdf}}
 
 \subsubsection*{Evaluate statistical assumptions}\label{evaluate-statistical-assumptions-3}
 
@@ -10699,7 +10752,7 @@ It is possible to plot the residuals to see how and where they deviate from the 
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{07-OnewayANOVA_files/figure-latex/unnamed-chunk-160-1.pdf} Ooof! at the ends of the distribution they really deviate.
+\pandocbounded{\includegraphics[keepaspectratio]{07-OnewayANOVA_files/figure-latex/unnamed-chunk-160-1.pdf}} Ooof! at the ends of the distribution they really deviate.
 
 \textbf{Should we remove outliers?}
 
@@ -10874,7 +10927,7 @@ Note: Values in square brackets indicate the bounds of the 90% confidence interv
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{07-OnewayANOVA_files/figure-latex/unnamed-chunk-167-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{07-OnewayANOVA_files/figure-latex/unnamed-chunk-167-1.pdf}}
 
 \subsubsection*{Conduct power analyses to determine the power of the current study and a recommended sample size}\label{conduct-power-analyses-to-determine-the-power-of-the-current-study-and-a-recommended-sample-size-3}
 
@@ -11474,7 +11527,7 @@ In a later lesson we work an ANCOVA -- where we will distinguish between a \emph
 
 \begin{figure}
 \centering
-\includegraphics{images/factorial/modfigs.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Graphic representations of a moderated relationship?}]{images/factorial/modfigs.jpg}}
 \caption{Graphic representations of a moderated relationship?}
 \end{figure}
 
@@ -11484,7 +11537,7 @@ The following is a proposed workflow for conducting a two-way ANOVA.
 
 \begin{figure}
 \centering
-\includegraphics{images/factorial/TwoWayWrkFlo.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={An image of a workflow for the two-way ANOVA}]{images/factorial/TwoWayWrkFlo.jpg}}
 \caption{An image of a workflow for the two-way ANOVA}
 \end{figure}
 
@@ -11695,7 +11748,7 @@ At this stage, it would be useful to plot our data. Figures can assist in the co
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{08-FactorialANOVA_files/figure-latex/unnamed-chunk-10-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{08-FactorialANOVA_files/figure-latex/unnamed-chunk-10-1.pdf}}
 
 Narrating results is sometimes made easier if variables are switched. There is usually not a right or wrong answer. Here is another view, switching the Rater and Photo predictors.
 
@@ -11706,7 +11759,7 @@ Narrating results is sometimes made easier if variables are switched. There is u
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{08-FactorialANOVA_files/figure-latex/unnamed-chunk-11-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{08-FactorialANOVA_files/figure-latex/unnamed-chunk-11-1.pdf}}
 
 Yet another option plots the raw data as bubbles, the means as lines, and denotes differences in the moderator with color.
 
@@ -11717,7 +11770,7 @@ Yet another option plots the raw data as bubbles, the means as lines, and denote
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{08-FactorialANOVA_files/figure-latex/unnamed-chunk-12-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{08-FactorialANOVA_files/figure-latex/unnamed-chunk-12-1.pdf}}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -11745,7 +11798,7 @@ We can reverse this to see if it assists with our conceptualization.
 ## ! object 'mean_se_' of mode 'function' was not found
 \end{verbatim}
 
-\includegraphics{08-FactorialANOVA_files/figure-latex/unnamed-chunk-13-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{08-FactorialANOVA_files/figure-latex/unnamed-chunk-13-1.pdf}}
 
 \section{Working the Factorial ANOVA (by hand)}\label{working-the-factorial-anova-by-hand}
 
@@ -11753,7 +11806,7 @@ Before we work an ANOVA let's take a moment to consider what we are doing and ho
 
 \begin{figure}
 \centering
-\includegraphics{images/factorial/partition.png}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Image of a flowchart that partitions variance from sums of squares totals to its component pieces}]{images/factorial/partition.png}}
 \caption{Image of a flowchart that partitions variance from sums of squares totals to its component pieces}
 \end{figure}
 
@@ -12120,7 +12173,7 @@ Let's revisit the figure I showed at the beginning of this section to see, again
 
 \begin{figure}
 \centering
-\includegraphics{images/factorial/partition.png}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Image of a flowchart that partitions variance from sums of squares totals to its component pieces}]{images/factorial/partition.png}}
 \caption{Image of a flowchart that partitions variance from sums of squares totals to its component pieces}
 \end{figure}
 
@@ -12128,6 +12181,7 @@ Let's revisit the figure I showed at the beginning of this section to see, again
 
 As in the lesson for one-way ANOVA, we can use the information in this source table to determine if we have statistically significance in the model. There is enough information in the source table to be able to calculate all the elements. The formulas in the table provide some hints. Before scrolling onto the answers, try to complete it yourself.
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}l@{}}
 \toprule\noalign{}
 Summary ANOVA for Negative Reaction \\
@@ -12136,14 +12190,16 @@ Summary ANOVA for Negative Reaction \\
 \bottomrule\noalign{}
 \endlastfoot
 \end{longtable}
+}
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1961}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1765}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.2157}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1373}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1373}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1373}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1961}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1765}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2157}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1373}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1373}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1373}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Source
@@ -12169,6 +12225,7 @@ aXb & & \((df_{a})(df_{b})\) & & & \\
 Residual & & \(n-k\) & & & \\
 Total & & & & & \\
 \end{longtable}
+}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -12299,6 +12356,7 @@ Or use a look-up function, which follows this general form: qf(p, df1, df2. lowe
 
 When the \(F\) value exceeds the \(F_{CV}\), the effect is statistically significant.
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}l@{}}
 \toprule\noalign{}
 Summary ANOVA for Negative Reaction \\
@@ -12307,14 +12365,16 @@ Summary ANOVA for Negative Reaction \\
 \bottomrule\noalign{}
 \endlastfoot
 \end{longtable}
+}
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1961}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1765}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.2157}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1373}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1373}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1373}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1961}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1765}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2157}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1373}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1373}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1373}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Source
@@ -12340,6 +12400,7 @@ aXb & 8.597 & 2 & 4.299 & 5.694 & 3.083 \\
 Residual & 79.321 & 105 & 0.755 & & \\
 Total & 114.775 & & & & \\
 \end{longtable}
+}
 
 \subsection{Interpreting the results}\label{interpreting-the-results}
 
@@ -12373,7 +12434,7 @@ All statistical tests have some assumptions about the data. I have marked our Tw
 
 \begin{figure}
 \centering
-\includegraphics{images/factorial/WrkFlw_Assumptions.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Image of a flowchart showing that we are on the ``Evaluating assumptions'' portion of the workflow}]{images/factorial/WrkFlw_Assumptions.jpg}}
 \caption{Image of a flowchart showing that we are on the ``Evaluating assumptions'' portion of the workflow}
 \end{figure}
 
@@ -12525,7 +12586,7 @@ Next, we can take a ``look'' them with a couple of plots.
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{08-FactorialANOVA_files/figure-latex/unnamed-chunk-38-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{08-FactorialANOVA_files/figure-latex/unnamed-chunk-38-1.pdf}}
 
 So far so good -- our distribution of \emph{residuals} (i.e., what is leftover after the model is applied) resembles a normal distribution.
 
@@ -12537,7 +12598,7 @@ The Q-Q plot provides another view. The dots represent the residuals. When they 
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{08-FactorialANOVA_files/figure-latex/unnamed-chunk-39-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{08-FactorialANOVA_files/figure-latex/unnamed-chunk-39-1.pdf}}
 
 Additionally, we can formally test the distribution of the residuals with a Shapiro test. We want the associated \emph{p} value to be greater than 0.05.
 
@@ -12661,7 +12722,7 @@ Here's where we are in the workflow.
 
 \begin{figure}
 \centering
-\includegraphics{images/factorial/WrkFlw_Omnibus.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Image of our place in the Two-Way ANOVA Workflow.}]{images/factorial/WrkFlw_Omnibus.jpg}}
 \caption{Image of our place in the Two-Way ANOVA Workflow.}
 \end{figure}
 
@@ -12781,7 +12842,7 @@ Thus, we only need three, pairwise comparisons. I will demonstrate two ways to c
 
 \begin{figure}
 \centering
-\includegraphics{images/factorial/WrkFlo_IntSmp1.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Image our place in the Two-Way ANOVA Workflow -- analysis of simple main effects of factor A within levels of factor B.}]{images/factorial/WrkFlo_IntSmp1.jpg}}
 \caption{Image our place in the Two-Way ANOVA Workflow -- analysis of simple main effects of factor A within levels of factor B.}
 \end{figure}
 
@@ -12857,7 +12918,7 @@ Because we used the \emph{rstatix} functions, we can easily integrate them into 
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{08-FactorialANOVA_files/figure-latex/unnamed-chunk-49-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{08-FactorialANOVA_files/figure-latex/unnamed-chunk-49-1.pdf}}
 
 \subsubsection{Option \#2 the simple main effect of ethnicity of rater within photo stimulus.}\label{option-2-the-simple-main-effect-of-ethnicity-of-rater-within-photo-stimulus.}
 
@@ -12875,7 +12936,7 @@ Consequently, we will need a two-staged evaluation. First, we will conduct separ
 
 \begin{figure}
 \centering
-\includegraphics{images/factorial/WrkFlo_IntSmp2.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Image our place in the Two-Way ANOVA Workflow -- analysis of simple main effects of factor B within levels of factor A.}]{images/factorial/WrkFlo_IntSmp2.jpg}}
 \caption{Image our place in the Two-Way ANOVA Workflow -- analysis of simple main effects of factor B within levels of factor A.}
 \end{figure}
 
@@ -12969,7 +13030,7 @@ Let's create a figure that reflects the results of this simple main effect of ra
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{08-FactorialANOVA_files/figure-latex/unnamed-chunk-53-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{08-FactorialANOVA_files/figure-latex/unnamed-chunk-53-1.pdf}}
 
 Here's how I would update the APA style reporting of results:
 
@@ -13001,7 +13062,7 @@ Here's where we are on the workflow.
 
 \begin{figure}
 \centering
-\includegraphics{images/factorial/WayWrkFlw_Main.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Image our place in the Two-Way ANOVA Workflow.}]{images/factorial/WayWrkFlw_Main.jpg}}
 \caption{Image our place in the Two-Way ANOVA Workflow.}
 \end{figure}
 
@@ -13079,7 +13140,7 @@ A boxplot representing this main effect may help convey how the main effect of R
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{08-FactorialANOVA_files/figure-latex/unnamed-chunk-56-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{08-FactorialANOVA_files/figure-latex/unnamed-chunk-56-1.pdf}}
 
 \subsubsection{Option \#1 post hoc paired comparisons}\label{option-1-post-hoc-paired-comparisons}
 
@@ -13087,7 +13148,7 @@ An easy possibility is to follow-up with all possible post hoc pairwise comparis
 
 \begin{figure}
 \centering
-\includegraphics{images/factorial/wfMain_PH.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Image our place in the Two-Way ANOVA Workflow: Following up a significant main effect with post hoc comparisons.}]{images/factorial/wfMain_PH.jpg}}
 \caption{Image our place in the Two-Way ANOVA Workflow: Following up a significant main effect with post hoc comparisons.}
 \end{figure}
 
@@ -13145,7 +13206,7 @@ Below is an augmentation of the figure that appeared at the beginning of the cha
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{08-FactorialANOVA_files/figure-latex/unnamed-chunk-58-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{08-FactorialANOVA_files/figure-latex/unnamed-chunk-58-1.pdf}}
 
 \subsubsection{Option \#2 planned orthogonal contrasts}\label{option-2-planned-orthogonal-contrasts}
 
@@ -13153,7 +13214,7 @@ We generally try for \emph{orthogonal} contrasts so that the partitioning of var
 
 \begin{figure}
 \centering
-\includegraphics{images/factorial/wfMain_Plnd.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Image our place in the Two-Way ANOVA Workflow: Followup to a significant main effect with planned comparisons.}]{images/factorial/wfMain_Plnd.jpg}}
 \caption{Image our place in the Two-Way ANOVA Workflow: Followup to a significant main effect with planned comparisons.}
 \end{figure}
 
@@ -13291,13 +13352,13 @@ I am not aware of script that would effectively display this in a figure. Theref
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{08-FactorialANOVA_files/figure-latex/unnamed-chunk-63-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{08-FactorialANOVA_files/figure-latex/unnamed-chunk-63-1.pdf}}
 
 \subsubsection{Option \#3 trend/polynomial analysis}\label{option-3-trendpolynomial-analysis}
 
 Polynomial contrasts let us see if there is a linear (or curvilinear) pattern to the data. To detect a trend, the data must be coded in an ascending order\ldots and it needs to be a sensible comparison. Here's where this would fall in our workflow.
 
-\includegraphics{images/factorial/wfMain_Poly.jpg} Because these three ethnic groups are not \emph{ordered} in the same way as would an experiment involving dosage (e.g,. placebo, lo dose, hi dose), evaluation of the polynomial trend is not really justified (even though it is statistically possible). None-the-less, I will demonstrate how it is conducted.
+\pandocbounded{\includegraphics[keepaspectratio,alt={Image our place in the Two-Way ANOVA Workflow: Follow up to a significant main effect with a polynomial analysis.}]{images/factorial/wfMain_Poly.jpg}} Because these three ethnic groups are not \emph{ordered} in the same way as would an experiment involving dosage (e.g,. placebo, lo dose, hi dose), evaluation of the polynomial trend is not really justified (even though it is statistically possible). None-the-less, I will demonstrate how it is conducted.
 
 The polynomial fits linear and curvilinear trends across levels of a factor based on how the variable is coded in R. The \emph{contrasts()} function from base R will reveal ths ordering. Not surprisingly, this is the same order seen in our boxplots. In terms of the ``story'' of the vignette, the authors suggest that the Dayaknese are typically viewed as the ones who were victimized, the Javanese were not involved, and the Madurese have been viewed as aggressors.
 
@@ -13369,7 +13430,7 @@ A line plot might be a useful choice in conveying the linear trend.
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{08-FactorialANOVA_files/figure-latex/unnamed-chunk-66-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{08-FactorialANOVA_files/figure-latex/unnamed-chunk-66-1.pdf}}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -13383,7 +13444,7 @@ First, I am loathe to term anything ``final.'' In academia, there is \emph{alway
 
 \begin{figure}
 \centering
-\includegraphics{images/factorial/WrkFlw_mypath.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Image our place in the Two-Way ANOVA Workflow illustrating the path taken for this analysis.}]{images/factorial/WrkFlw_mypath.jpg}}
 \caption{Image our place in the Two-Way ANOVA Workflow illustrating the path taken for this analysis.}
 \end{figure}
 
@@ -13409,7 +13470,7 @@ We can simply call the Figure we created before:
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{08-FactorialANOVA_files/figure-latex/unnamed-chunk-67-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{08-FactorialANOVA_files/figure-latex/unnamed-chunk-67-1.pdf}}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -13831,10 +13892,11 @@ Using data for which you have permission and access (e.g., IRB approved data you
 
 Regardless which option(s) you chose, use the elements in the grading rubric to guide you through the practice.
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5493}}
-  >{\centering\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2535}}
-  >{\centering\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1972}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5493}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2535}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1972}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Assignment Component
@@ -13858,11 +13920,13 @@ Points Earned
 9. Explanation to grader. & 5 & \_\_\_\_\_ \\
 \textbf{Totals} & 45 & \_\_\_\_\_ \\
 \end{longtable}
+}
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5676}}
-  >{\centering\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2297}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2027}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5676}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2297}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2027}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Hand Calculations
@@ -13885,6 +13949,7 @@ Points Earned
 8. Assemble the results into their statistical strings. & 4 & \_\_\_\_\_ \\
 \textbf{Totals} & 34 & \_\_\_\_\_ \\
 \end{longtable}
+}
 
 \section{Homeworked Example}\label{homeworked-example-6}
 
@@ -14011,7 +14076,7 @@ Although the homework assignment doesn't require it, I think it's useful to crea
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{08-FactorialANOVA_files/figure-latex/unnamed-chunk-167-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{08-FactorialANOVA_files/figure-latex/unnamed-chunk-167-1.pdf}}
 
 \subsubsection*{Evaluate statistical assumptions}\label{evaluate-statistical-assumptions-4}
 
@@ -14091,7 +14156,7 @@ Let's plot the residuals
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{08-FactorialANOVA_files/figure-latex/unnamed-chunk-171-1.pdf} The histogram does look somewhat different (negatively skewed) from a normal distribution.
+\pandocbounded{\includegraphics[keepaspectratio]{08-FactorialANOVA_files/figure-latex/unnamed-chunk-171-1.pdf}} The histogram does look somewhat different (negatively skewed) from a normal distribution.
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -14099,7 +14164,7 @@ Let's plot the residuals
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{08-FactorialANOVA_files/figure-latex/unnamed-chunk-172-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{08-FactorialANOVA_files/figure-latex/unnamed-chunk-172-1.pdf}}
 
 The dots stray from the expected diagonal; this also visualizes the non-normality of the data.
 
@@ -14332,7 +14397,7 @@ I managed Type I error with the Holm's sequential Bonferroni. The Holm's is less
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{08-FactorialANOVA_files/figure-latex/unnamed-chunk-179-1.pdf} \#\#\#\# Conduct power analyses to determine the power of the current study and a recommended sample size \{-\}
+\pandocbounded{\includegraphics[keepaspectratio]{08-FactorialANOVA_files/figure-latex/unnamed-chunk-179-1.pdf}} \#\#\#\# Conduct power analyses to determine the power of the current study and a recommended sample size \{-\}
 
 The \emph{pwr.2way()} and \emph{ss.2way()} functions require the following:
 
@@ -14754,6 +14819,7 @@ I can calculate the SSM for the interaction term with this formula: \(SS_{axb} =
 
 It is easiest for me when I put these in a table.
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}l@{}}
 \toprule\noalign{}
 Summary ANOVA for TradPed as a Function of Dept \& Stage \\
@@ -14762,14 +14828,16 @@ Summary ANOVA for TradPed as a Function of Dept \& Stage \\
 \bottomrule\noalign{}
 \endlastfoot
 \end{longtable}
+}
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1961}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1765}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.2157}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1373}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1373}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1373}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1961}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1765}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2157}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1373}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1373}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1373}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Source
@@ -14795,6 +14863,7 @@ aXb & 7.451 & 2 & 3.726 & 6.458 & 3.082 \\
 Residual & 61.138 & 106 & 0.577 & & \\
 Total & 83.033 & & & & \\
 \end{longtable}
+}
 
 Main effect for department: \(F(1, 106) = 8.054, p < 0.05\) Main effect for stage: \(F(2, 106) = 8.508, p < 0.05\) Interaction effect: \(F(2, 106) = 6.458, p < 0.05\)
 
@@ -15133,7 +15202,7 @@ An example of a research design using this approach occurred in the Green and Sa
 
 \begin{figure}
 \centering
-\includegraphics{images/oneway_repeated/repeated_conditions.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Illustration of a research design appropriate for one-way repeated measures ANOVA}]{images/oneway_repeated/repeated_conditions.jpg}}
 \caption{Illustration of a research design appropriate for one-way repeated measures ANOVA}
 \end{figure}
 
@@ -15141,7 +15210,7 @@ Another common use case is about time. The classic design is a pre-test, an inte
 
 \begin{figure}
 \centering
-\includegraphics{images/oneway_repeated/repeated_design.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Illustration of a research design appropriate for one-way repeated measures ANOVA}]{images/oneway_repeated/repeated_design.jpg}}
 \caption{Illustration of a research design appropriate for one-way repeated measures ANOVA}
 \end{figure}
 
@@ -15151,7 +15220,7 @@ The following is a proposed workflow for conducting a one-way repeated measures 
 
 \begin{figure}
 \centering
-\includegraphics{images/oneway_repeated/wf_repeated.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Image of a workflow for the one-way repeated measures ANOVA}]{images/oneway_repeated/wf_repeated.jpg}}
 \caption{Image of a workflow for the one-way repeated measures ANOVA}
 \end{figure}
 
@@ -15224,7 +15293,7 @@ The dependent variable (assessed at each wave) was a 14-item resilience scale \c
 
 \begin{figure}
 \centering
-\includegraphics[width=10.41667in,height=1.04167in]{images/oneway_repeated/Amodio_design.jpg}
+\includegraphics[width=10.41667in,height=1.04167in,alt={Diagram of the research design for the Amodeo et al study}]{images/oneway_repeated/Amodio_design.jpg}
 \caption{Diagram of the research design for the Amodeo et al study}\label{id}
 \end{figure}
 
@@ -15418,7 +15487,7 @@ Let's also take a quick look at a boxplot of our data.
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{09-OneWayRepeated_files/figure-latex/unnamed-chunk-13-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{09-OneWayRepeated_files/figure-latex/unnamed-chunk-13-1.pdf}}
 
 \section{Working the One-Way Repeated Measures ANOVA (by hand)}\label{working-the-one-way-repeated-measures-anova-by-hand}
 
@@ -15450,7 +15519,7 @@ What differs is that \(SS_M\) and \(SS_R\) (model and residual) are located in \
 
 \begin{figure}
 \centering
-\includegraphics{images/oneway_repeated/SourceTable.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Demonstration of partitioning variance}]{images/oneway_repeated/SourceTable.jpg}}
 \caption{Demonstration of partitioning variance}
 \end{figure}
 
@@ -15726,7 +15795,7 @@ The \(SS_B\) is not used in our calculations today, but also calculated easily. 
 
 \begin{figure}
 \centering
-\includegraphics{images/oneway_repeated/SourceTable.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Screenshot of the ANOVA source Table}]{images/oneway_repeated/SourceTable.jpg}}
 \caption{Screenshot of the ANOVA source Table}
 \end{figure}
 
@@ -15812,7 +15881,7 @@ We will start by testing the assumptions. Highlighting in the figure notes our p
 
 \begin{figure}
 \centering
-\includegraphics{images/oneway_repeated/wf_rptd_assumptions.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Image of our position in the workflow for the one-way repeated measures ANOVA}]{images/oneway_repeated/wf_rptd_assumptions.jpg}}
 \caption{Image of our position in the workflow for the one-way repeated measures ANOVA}
 \end{figure}
 
@@ -15908,7 +15977,7 @@ We are only concerned with the sphericity assumption if there are three or more 
 
 \begin{figure}
 \centering
-\includegraphics[width=5.20833in,height=2.60417in]{images/oneway_repeated/mauchly.jpg}
+\includegraphics[width=5.20833in,height=2.60417in,alt={Demonstration of unequal variances}]{images/oneway_repeated/mauchly.jpg}
 \caption{Demonstration of unequal variances}\label{id}
 \end{figure}
 
@@ -15977,7 +16046,7 @@ Although that model (a regression model) has information about the results of ou
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{09-OneWayRepeated_files/figure-latex/unnamed-chunk-33-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{09-OneWayRepeated_files/figure-latex/unnamed-chunk-33-1.pdf}}
 
 We can also use the model in a Shapiro-Wilk test. As before, we want a non-significant result.
 
@@ -16028,7 +16097,7 @@ Let's take another look at the boxplot. Swapping ``jitter'' for ``point'' may he
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{09-OneWayRepeated_files/figure-latex/unnamed-chunk-35-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{09-OneWayRepeated_files/figure-latex/unnamed-chunk-35-1.pdf}}
 
 The package \emph{rstatix} has features that allow us to identify outliers.
 
@@ -16077,7 +16146,7 @@ Earlier in the lesson I noted that the evaluation of the sphericity assumption o
 
 \begin{figure}
 \centering
-\includegraphics{images/oneway_repeated/wf_rptd_omnibus.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Image of our position in the workflow for the one-way repeated measures ANOVA}]{images/oneway_repeated/wf_rptd_omnibus.jpg}}
 \caption{Image of our position in the workflow for the one-way repeated measures ANOVA}
 \end{figure}
 
@@ -16153,7 +16222,7 @@ The Greenhouse Geiser estimate was 0.698 the correct omnibus was \emph{F}(1.4, 9
 
 You might be surprised that we are at follow-up already.
 
-\includegraphics{images/oneway_repeated/wf_rptd_pairwise.jpg} \#\#\# Planning for the management of Type I Error
+\pandocbounded{\includegraphics[keepaspectratio,alt={Image of our position in the workflow for the one-way repeated measures ANOVA}]{images/oneway_repeated/wf_rptd_pairwise.jpg}} \#\#\# Planning for the management of Type I Error
 
 In a one-way repeated measures ANOVA, managing Type I error can be relatively straightforward.
 
@@ -16218,7 +16287,7 @@ We can combine information from the object we created (``bxp'') from an earlier 
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{09-OneWayRepeated_files/figure-latex/unnamed-chunk-40-1.pdf} Unfortunately, the \emph{apaTables} package does not work with the \emph{rstatix} package, so a table would need to be crafted by hand.
+\pandocbounded{\includegraphics[keepaspectratio]{09-OneWayRepeated_files/figure-latex/unnamed-chunk-40-1.pdf}} Unfortunately, the \emph{apaTables} package does not work with the \emph{rstatix} package, so a table would need to be crafted by hand.
 
 \section{APA Style Results}\label{apa-style-results-5}
 
@@ -16296,7 +16365,7 @@ Although Amodeo et al.~report six comparisons; three are repeated because they a
 
 \begin{figure}
 \centering
-\includegraphics[width=10.41667in,height=1.04167in]{images/oneway_repeated/Amodio_design.jpg}
+\includegraphics[width=10.41667in,height=1.04167in,alt={Another peek at the research design for the Amodeo et al study}]{images/oneway_repeated/Amodio_design.jpg}
 \caption{Another peek at the research design for the Amodeo et al study}\label{id}
 \end{figure}
 
@@ -16435,10 +16504,11 @@ Using data for which you have permission and access (e.g., IRB approved data you
 
 Regardless which option(s) you chose, use the elements in the grading rubric to guide you through the practice.
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5493}}
-  >{\centering\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2535}}
-  >{\centering\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1972}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5493}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2535}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1972}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Assignment Component
@@ -16462,11 +16532,13 @@ Points Earned
 9. Explanation to grader & 5 & \_\_\_\_\_ \\
 \textbf{Totals} & 40 & \_\_\_\_\_ \\
 \end{longtable}
+}
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5753}}
-  >{\centering\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2192}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2055}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5753}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2192}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2055}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Hand Calculations
@@ -16489,6 +16561,7 @@ Points Earned
 7. Assemble the results into a statistical strings & 4 & \_\_\_\_\_ \\
 \textbf{Totals} & 26 & \_\_\_\_\_ \\
 \end{longtable}
+}
 
 \section{Homeworked Example}\label{homeworked-example-7}
 
@@ -16631,7 +16704,7 @@ Before we start, let's get a plot of what's happening:
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{09-OneWayRepeated_files/figure-latex/unnamed-chunk-105-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{09-OneWayRepeated_files/figure-latex/unnamed-chunk-105-1.pdf}}
 
 \subsubsection*{Evaluate statistical assumptions}\label{evaluate-statistical-assumptions-5}
 
@@ -16720,7 +16793,7 @@ Creating a QQ plot can let us know how badly the distribution departs from a nor
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{09-OneWayRepeated_files/figure-latex/unnamed-chunk-109-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{09-OneWayRepeated_files/figure-latex/unnamed-chunk-109-1.pdf}}
 
 We can identify outliers and see if they are reasonable or should be removed.
 
@@ -16850,7 +16923,7 @@ I can update the figure to include star bars.
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{09-OneWayRepeated_files/figure-latex/unnamed-chunk-113-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{09-OneWayRepeated_files/figure-latex/unnamed-chunk-113-1.pdf}}
 
 \subsubsection*{Conduct power analyses to determine the power of the current study and a recommended sample size}\label{conduct-power-analyses-to-determine-the-power-of-the-current-study-and-a-recommended-sample-size-4}
 
@@ -17278,6 +17351,7 @@ Sums of squares between is 68.4794.
 \subsubsection*{\texorpdfstring{Create a source table that includes the sums of squares, degrees of freedom, mean squares, \emph{F} values, and \emph{F} critical values}{Create a source table that includes the sums of squares, degrees of freedom, mean squares, F values, and F critical values}}\label{create-a-source-table-that-includes-the-sums-of-squares-degrees-of-freedom-mean-squares-f-values-and-f-critical-values-1}
 
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}l@{}}
 \toprule\noalign{}
 One Way Repeated Measures ANOVA Source Table \\
@@ -17286,14 +17360,16 @@ One Way Repeated Measures ANOVA Source Table \\
 \bottomrule\noalign{}
 \endlastfoot
 \end{longtable}
+}
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1724}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1552}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.3103}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1207}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1207}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1207}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1724}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1552}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.3103}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1207}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1207}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1207}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Source
@@ -17318,6 +17394,7 @@ Residual & 35.435 & (dfw - dfm) = 65 & 0.5452 & & \\
 Between & 68.4794 & (N-1) = 69 & & & \\
 Total & 103.9144 & (cells-1) = 209 & & & \\
 \end{longtable}
+}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -17528,7 +17605,7 @@ By increasing the number of between-persons conditions or follow-up assessments,
 
 \begin{figure}
 \centering
-\includegraphics{images/mixed/MixedDesign.png}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Illustration of a research design appropriate for a mixed design ANOVA}]{images/mixed/MixedDesign.png}}
 \caption{Illustration of a research design appropriate for a mixed design ANOVA}
 \end{figure}
 
@@ -17538,7 +17615,7 @@ Especially when there is a significant interaction there can be numerous ways to
 
 \begin{figure}
 \centering
-\includegraphics{images/mixed/mx_workflow.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Image of a workflow for mixed design ANOVA}]{images/mixed/mx_workflow.jpg}}
 \caption{Image of a workflow for mixed design ANOVA}
 \end{figure}
 
@@ -17627,7 +17704,7 @@ With random assignment, nearly equal cell sizes, a condition with two levels (Fr
 
 \begin{figure}
 \centering
-\includegraphics{images/mixed/Murrar_design.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Image of the design for the Murrar and Brauer (2018) study}]{images/mixed/Murrar_design.jpg}}
 \caption{Image of the design for the Murrar and Brauer (2018) study}
 \end{figure}
 
@@ -17828,7 +17905,7 @@ At this stage, it would be useful to plot our data. Figures can assist in the co
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{10-MixedANOVA_files/figure-latex/unnamed-chunk-12-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{10-MixedANOVA_files/figure-latex/unnamed-chunk-12-1.pdf}}
 
 Narrating results is sometimes made easier if variables are switched. There is usually not a right or wrong answer. Here is another view, switching the Rater and Photo predictors.
 
@@ -17839,7 +17916,7 @@ Narrating results is sometimes made easier if variables are switched. There is u
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{10-MixedANOVA_files/figure-latex/unnamed-chunk-13-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{10-MixedANOVA_files/figure-latex/unnamed-chunk-13-1.pdf}}
 
 Yet another option plots the raw data as bubbles, the means as lines, and denotes differences in the moderator with color.
 
@@ -17850,7 +17927,7 @@ Yet another option plots the raw data as bubbles, the means as lines, and denote
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{10-MixedANOVA_files/figure-latex/unnamed-chunk-14-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{10-MixedANOVA_files/figure-latex/unnamed-chunk-14-1.pdf}}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -17867,7 +17944,7 @@ We can reverse this to see if it assists with our conceptualization.
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{10-MixedANOVA_files/figure-latex/unnamed-chunk-15-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{10-MixedANOVA_files/figure-latex/unnamed-chunk-15-1.pdf}}
 
 \section{Working the Mixed Design ANOVA with R packages}\label{working-the-mixed-design-anova-with-r-packages}
 
@@ -17877,7 +17954,7 @@ We begin the 2x3 mixed design ANOVA with a preliminary exploration of the data a
 
 \begin{figure}
 \centering
-\includegraphics{images/mixed/mx_Assumptions.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Image of the workflow showing that we are on the ``Evaluating assumptions'' portion}]{images/mixed/mx_Assumptions.jpg}}
 \caption{Image of the workflow showing that we are on the ``Evaluating assumptions'' portion}
 \end{figure}
 
@@ -18016,7 +18093,7 @@ We can visually inspect the distribution of the residuals with a couple of plots
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{10-MixedANOVA_files/figure-latex/unnamed-chunk-19-1.pdf} So far so good -- our distribution of \emph{residuals} (i.e., what is leftover after the model is applied) resembles a normal distribution.
+\pandocbounded{\includegraphics[keepaspectratio]{10-MixedANOVA_files/figure-latex/unnamed-chunk-19-1.pdf}} So far so good -- our distribution of \emph{residuals} (i.e., what is leftover after the model is applied) resembles a normal distribution.
 
 The Q-Q plot provides another view. The dots represent the residuals. When they are relatively close to the line they not only suggest good fit of the model, but we know they are small and evenly distributed around zero (i.e., normally distributed).
 
@@ -18026,7 +18103,7 @@ The Q-Q plot provides another view. The dots represent the residuals. When they 
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{10-MixedANOVA_files/figure-latex/unnamed-chunk-20-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{10-MixedANOVA_files/figure-latex/unnamed-chunk-20-1.pdf}}
 
 Finally, we can formally evaluate whether or not the distribution of residuals is statistically significantly different from a normal distribution with a Shapiro test. We want the associated \emph{p} value to be greater than 0.05.
 
@@ -18057,7 +18134,7 @@ The boxplot is one common way for identifying outliers. The boxplot uses the med
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{10-MixedANOVA_files/figure-latex/unnamed-chunk-22-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{10-MixedANOVA_files/figure-latex/unnamed-chunk-22-1.pdf}}
 
 The distributions look relatively normal with the mean well-centered. Given that we simulated the data from means and standard deviations, this is somewhat expected.
 
@@ -18171,7 +18248,7 @@ Having evaluated the assumptions (excepting sphericity) we are ready to move to 
 
 \begin{figure}
 \centering
-\includegraphics{images/mixed/mx_omnibus.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Image of the workflow showing that we at the ``Compute the Omnibus ANOVA'' step}]{images/mixed/mx_omnibus.jpg}}
 \caption{Image of the workflow showing that we at the ``Compute the Omnibus ANOVA'' step}
 \end{figure}
 
@@ -18300,7 +18377,7 @@ The figure reflects our path in the workflow. In the presence of a significant i
 
 \begin{figure}
 \centering
-\includegraphics{images/mixed/mx_SimpleMainA.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Image of the workflow showing that we are at the ``Simple Main Effects for Factor A within all levels of Factor B'' step}]{images/mixed/mx_SimpleMainA.jpg}}
 \caption{Image of the workflow showing that we are at the ``Simple Main Effects for Factor A within all levels of Factor B'' step}
 \end{figure}
 
@@ -18394,7 +18471,7 @@ Producing a figure can be helpful in conceptualizing what we have first done. Be
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{10-MixedANOVA_files/figure-latex/unnamed-chunk-32-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{10-MixedANOVA_files/figure-latex/unnamed-chunk-32-1.pdf}}
 
 If we were to write up this simple main effect of condition within wave:
 
@@ -18408,7 +18485,7 @@ Alternatively, we could evaluate the simple main effect of wave within condition
 
 \begin{figure}
 \centering
-\includegraphics{images/mixed/mx_SimplemainB.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Image of the workflow showing that we at the ``Simple Main Effects for Factor B within all levels of Factor A'' step}]{images/mixed/mx_SimplemainB.jpg}}
 \caption{Image of the workflow showing that we at the ``Simple Main Effects for Factor B within all levels of Factor A'' step}
 \end{figure}
 
@@ -18535,7 +18612,7 @@ Let's create a figure to illustrate what we've just learned.
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{10-MixedANOVA_files/figure-latex/unnamed-chunk-36-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{10-MixedANOVA_files/figure-latex/unnamed-chunk-36-1.pdf}}
 
 If we were to write up this result:
 
@@ -18551,7 +18628,7 @@ The figure shows our place on the workflow.
 
 \begin{figure}
 \centering
-\includegraphics{images/mixed/mx_main.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Image of a workflow showing that we at the ``Main effects only'' step}]{images/mixed/mx_main.jpg}}
 \caption{Image of a workflow showing that we at the ``Main effects only'' step}
 \end{figure}
 
@@ -18598,7 +18675,7 @@ Here is a figure to represent this analysis.
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{10-MixedANOVA_files/figure-latex/unnamed-chunk-38-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{10-MixedANOVA_files/figure-latex/unnamed-chunk-38-1.pdf}}
 
 \subsection{APA Style Write-up of the Results}\label{apa-style-write-up-of-the-results}
 
@@ -18632,7 +18709,7 @@ As illustrated in Figure 1 difference scores were comparable at baseline. After 
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{10-MixedANOVA_files/figure-latex/unnamed-chunk-39-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{10-MixedANOVA_files/figure-latex/unnamed-chunk-39-1.pdf}}
 
 The following code can be used to write output to .csv files. From there it is easy(er) to manipulate them into tables for use in an empirical manuscript.
 
@@ -18803,10 +18880,11 @@ Using data for which you have permission and access (e.g., IRB approved data you
 
 Regardless which option(s) you chose, use the elements in the grading rubric to guide you through the practice.
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5493}}
-  >{\centering\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2535}}
-  >{\centering\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1972}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5493}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2535}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1972}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Assignment Component
@@ -18830,6 +18908,7 @@ Points Earned
 9. Explanation to grader. & 5 & \_\_\_\_\_ \\
 \textbf{Totals} & 45 & \_\_\_\_\_ \\
 \end{longtable}
+}
 
 \section{Homeworked Example}\label{homeworked-example-8}
 
@@ -18961,7 +19040,7 @@ Let's get an a priori peek at what we're doing:
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{10-MixedANOVA_files/figure-latex/unnamed-chunk-98-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{10-MixedANOVA_files/figure-latex/unnamed-chunk-98-1.pdf}}
 
 \subsubsection*{Evaluate statistical assumptions}\label{evaluate-statistical-assumptions-6}
 
@@ -19071,7 +19150,7 @@ We can plot the residuals to ``see'' how bad it is:
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{10-MixedANOVA_files/figure-latex/unnamed-chunk-103-1.pdf} Like the data itself, the residuals have a negative skew with a pile-up of scores on the ``high'' side.
+\pandocbounded{\includegraphics[keepaspectratio]{10-MixedANOVA_files/figure-latex/unnamed-chunk-103-1.pdf}} Like the data itself, the residuals have a negative skew with a pile-up of scores on the ``high'' side.
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -19079,7 +19158,7 @@ We can plot the residuals to ``see'' how bad it is:
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{10-MixedANOVA_files/figure-latex/unnamed-chunk-104-1.pdf} Similarly, we see that the residuals sharply deviate from the diagonal at the top.
+\pandocbounded{\includegraphics[keepaspectratio]{10-MixedANOVA_files/figure-latex/unnamed-chunk-104-1.pdf}} Similarly, we see that the residuals sharply deviate from the diagonal at the top.
 
 \textbf{Is there evidence of outliers? Are they extreme?}
 
@@ -19316,7 +19395,7 @@ I can update my figure with star bars:
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{10-MixedANOVA_files/figure-latex/unnamed-chunk-111-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{10-MixedANOVA_files/figure-latex/unnamed-chunk-111-1.pdf}}
 
 \subsubsection*{Conduct power analyses to determine the power of the current study and a recommended sample size}\label{conduct-power-analyses-to-determine-the-power-of-the-current-study-and-a-recommended-sample-size-5}
 
@@ -19573,7 +19652,7 @@ Our analytic process will be similar to others in the ANOVA series. An ANCOVA wo
 
 \begin{figure}
 \centering
-\includegraphics{images/ANCOVA/wf_ancova.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Image of the ANCOVA workflow}]{images/ANCOVA/wf_ancova.jpg}}
 \caption{Image of the ANCOVA workflow}
 \end{figure}
 
@@ -19632,7 +19711,7 @@ With random assignment, nearly equal cell sizes, a condition with two levels (Fr
 
 \begin{figure}
 \centering
-\includegraphics{images/mixed/Murrar_design.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Image of the design for the Murrar and Brauer (2018) study}]{images/mixed/Murrar_design.jpg}}
 \caption{Image of the design for the Murrar and Brauer (2018) study}
 \end{figure}
 
@@ -19837,7 +19916,7 @@ These are depicted in the flowchart, below.
 
 \begin{figure}
 \centering
-\includegraphics{images/ANCOVA/wf_ANCOVA_assumptions.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Image of the ANCOVA workflow, showing our current place in the process}]{images/ANCOVA/wf_ANCOVA_assumptions.jpg}}
 \caption{Image of the ANCOVA workflow, showing our current place in the process}
 \end{figure}
 
@@ -19869,7 +19948,7 @@ Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
 generated.
 \end{verbatim}
 
-\includegraphics{11-ANCOVA_files/figure-latex/unnamed-chunk-10-1.pdf} As in not surprising (because we tested a similar set of variables in the mixed design chapter), this relationship look like an interaction effect. Let's continue our exploration.
+\pandocbounded{\includegraphics[keepaspectratio]{11-ANCOVA_files/figure-latex/unnamed-chunk-10-1.pdf}} As in not surprising (because we tested a similar set of variables in the mixed design chapter), this relationship look like an interaction effect. Let's continue our exploration.
 
 \subsubsection{Homogeneity of regression slopes}\label{homogeneity-of-regression-slopes}
 
@@ -20012,7 +20091,7 @@ We are ready to conduct the omnibus ANOVA.
 
 \begin{figure}
 \centering
-\includegraphics{images/ANCOVA/wf_ANCOVA_omnibus.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Image of the ANCOVA workflow, showing our current place in the process.}]{images/ANCOVA/wf_ANCOVA_omnibus.jpg}}
 \caption{Image of the ANCOVA workflow, showing our current place in the process.}
 \end{figure}
 
@@ -20189,6 +20268,7 @@ Additionally, writing this output to excel files helped create the two tables th
 
 Ultimately, I would want a table that included this information. Please refer to the APA style manual for more proper formatting for a manuscript that requires APA style.
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}l@{}}
 \toprule\noalign{}
 Table 1 \\
@@ -20198,7 +20278,9 @@ Table 1 \\
 \endlastfoot
 Unadjusted and Covariate-Adjusted Descriptive Statistics \\
 \end{longtable}
+}
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}lcc@{}}
 \toprule\noalign{}
 Condition & Unadjusted & Covariate-Adjusted \\
@@ -20207,7 +20289,9 @@ Condition & Unadjusted & Covariate-Adjusted \\
 \bottomrule\noalign{}
 \endlastfoot
 \end{longtable}
+}
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}lcccc@{}}
 \toprule\noalign{}
 & \emph{M} & \emph{SD} & \emph{EMM} & \emph{SE} \\
@@ -20218,6 +20302,7 @@ Condition & Unadjusted & Covariate-Adjusted \\
 Friends & 59.02 & 21.65 & 59.01 & 2.04 \\
 Little Mosque & 73.92 & 18.51 & 73.93 & 2.07 \\
 \end{longtable}
+}
 
 Unlike the figure we created when we were testing assumptions, this script creates a plot from the model (which identifies AttArabB in its role as covariate). Thus, the relationship between condition and AttArabP1 controls for the effect of the AttArabB covariate.
 
@@ -20230,7 +20315,7 @@ Unlike the figure we created when we were testing assumptions, this script creat
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{11-ANCOVA_files/figure-latex/unnamed-chunk-24-1.pdf} \textbf{Results}
+\pandocbounded{\includegraphics[keepaspectratio]{11-ANCOVA_files/figure-latex/unnamed-chunk-24-1.pdf}} \textbf{Results}
 
 \begin{quote}
 A one-way analysis of covariance (ANCOVA) was conducted. The independent variable, condition, had two levels: Friends, Little Mosque. The dependent variable was attitudes towards Arabs expressed by the participant at post-test and covariate was the baseline assessment of the same variable. Descriptive statistics are presented in Table 1. A preliminary analysis evaluating the homogeneity-of-slopes assumption indicated that the relationship between the covariate and the dependent variable differed significantly as a function of the independent variable, \(F (1, 189) = 4.297, p = .040, \eta^2 = 0.022\). Regarding the assumption that the dependent variable is normally distributed in the population for any specific value of the covariate and for any one level of a factor, results of the Shapiro-Wilk test of normality on the model residuals was also significant,\(W = 0.984, p = .026\). Only one datapoint (in the Little Mosque condition) had a standardized residual (-3.37) that exceeded an absolute value of 3.0. A non-significant Levene's test indicated no violation of the homogeneity of the residual variances for all groups, \(F(1, 191) = 3.515 p = .062\).
@@ -20286,7 +20371,7 @@ These are depicted in the flowchart, below.
 
 \begin{figure}
 \centering
-\includegraphics{images/ANCOVA/wf_ANCOVA_assumptions.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Image of the ANCOVA workflow, showing our current place in the process}]{images/ANCOVA/wf_ANCOVA_assumptions.jpg}}
 \caption{Image of the ANCOVA workflow, showing our current place in the process}
 \end{figure}
 
@@ -20308,7 +20393,7 @@ We can create a scatterplot (with regression lines) between the covariate (attit
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{11-ANCOVA_files/figure-latex/unnamed-chunk-25-1.pdf} As we look at this scatterplot, we are trying to determine if there is an interaction effect (rather than a covarying effect). The linearity here, looks reasonable and not terribly ``interacting'' (to help us decide whether empathy should be a covariate or a moderator). More testing can help us make this distinction.
+\pandocbounded{\includegraphics[keepaspectratio]{11-ANCOVA_files/figure-latex/unnamed-chunk-25-1.pdf}} As we look at this scatterplot, we are trying to determine if there is an interaction effect (rather than a covarying effect). The linearity here, looks reasonable and not terribly ``interacting'' (to help us decide whether empathy should be a covariate or a moderator). More testing can help us make this distinction.
 
 \subsubsection{Homogeneity of regression slopes}\label{homogeneity-of-regression-slopes-1}
 
@@ -20445,7 +20530,7 @@ We are ready to conduct the omnibus ANOVA.
 
 \begin{figure}
 \centering
-\includegraphics{images/ANCOVA/wf_ANCOVA_omnibus.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Image of the ANCOVA workflow, showing our current place in the process.}]{images/ANCOVA/wf_ANCOVA_omnibus.jpg}}
 \caption{Image of the ANCOVA workflow, showing our current place in the process.}
 \end{figure}
 
@@ -20581,6 +20666,7 @@ Writing this output to excel files helped create the two tables that follow.
 
 Ultimately, I would want a table that included this information. Please refer to the APA style manual for more proper formatting for a manuscript that requires APA style.
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}l@{}}
 \toprule\noalign{}
 Table 1b \\
@@ -20590,7 +20676,9 @@ Table 1b \\
 \endlastfoot
 Unadjusted and Covariate-Adjusted Descriptive Statistics \\
 \end{longtable}
+}
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}lcc@{}}
 \toprule\noalign{}
 Condition & Unadjusted & Covariate-Adjusted \\
@@ -20599,7 +20687,9 @@ Condition & Unadjusted & Covariate-Adjusted \\
 \bottomrule\noalign{}
 \endlastfoot
 \end{longtable}
+}
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}lcccc@{}}
 \toprule\noalign{}
 & \emph{M} & \emph{SD} & \emph{EMM} & \emph{SE} \\
@@ -20610,6 +20700,7 @@ Condition & Unadjusted & Covariate-Adjusted \\
 Friends & 59.02 & 21.65 & 59.03 & 2.04 \\
 Little Mosque & 73.92 & 18.51 & 73.92 & 2.08 \\
 \end{longtable}
+}
 
 Unlike the figure we created when we were testing assumptions, this script creates a plot from the model (which identifies AttWhiteP1 in its role as covariate). Thus, the relationship between condition and AttArabP1 controls for the effect of the AttArabB covariate.
 
@@ -20622,7 +20713,7 @@ Unlike the figure we created when we were testing assumptions, this script creat
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{11-ANCOVA_files/figure-latex/unnamed-chunk-38-1.pdf} \textbf{Results}
+\pandocbounded{\includegraphics[keepaspectratio]{11-ANCOVA_files/figure-latex/unnamed-chunk-38-1.pdf}} \textbf{Results}
 
 \begin{quote}
 A one-way analysis of covariance (ANCOVA) was conducted. The independent variable, sitcom condition, had two levels: Friends, Little Mosque. The dependent variable was attitudes towards Arabs at pre-test. We controlled for attitudes toward Whites. Preliminary analyses which tested the assumptions of ANCOVA were mixed. Results suggesting that the relationship between the covariate and the dependent variable did not differ significantly as a function of the independent variable \((F [1, 189] = 1.886, p = .171, \eta^2 = 0.010)\) provided evidence that we did not violate the homogeneity-of-slopes assumption. In contrast, the Shapiro-Wilk test of normality on the model residuals was statistically significant \((W = 0.984, p = .029)\). This means that we likely violated the assumption that the dependent variable is normally distributed in the population for any specific value of the covariate and for any one level of a factor. Regarding outliers, one datapoint (-3.38) had a standardized residual that exceeded an absolute value of 3.0. Further, a statistically significant Levene's test indicated a violation of the homogeneity of the residual variances for all groups, \((F[1, 191] = 4.539, p = .034)\).
@@ -20715,10 +20806,11 @@ Using data for which you have permission and access (e.g., IRB approved data you
 
 Regardless which option(s) you chose, use the elements in the grading rubric to guide you through the practice. Using the lecture and workflow (chart) as a guide, please work through all the steps listed in the proposed assignment/grading rubric.
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5493}}
-  >{\centering\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2535}}
-  >{\centering\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1972}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5493}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2535}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1972}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Assignment Component
@@ -20741,6 +20833,7 @@ Points Earned
 8. Explanation to grader. & 5 & \_\_\_\_\_ \\
 \textbf{Totals} & 35 & \_\_\_\_\_ \\
 \end{longtable}
+}
 
 \section{Homeworked Example}\label{homeworked-example-9}
 
@@ -20889,7 +20982,7 @@ The \emph{head} function shows that the multivariate scores are missing. This de
 \subsubsection*{Evaluate statistical assumptions}\label{evaluate-statistical-assumptions-7}
 
 
-\textbf{Is there a linear relationship between the covariate and outcome at each level of the grouping variable?{}``}
+\textbf{Is there a linear relationship between the covariate and outcome at each level of the grouping variable?{\kern0pt}``}
 
 This would mean that there is linearity between the evaluation in the first course (covariate/ANOVA) and last course (outcome/Multivariate) at each level of the independent variable (Centering status).
 
@@ -20902,7 +20995,7 @@ We can get a visual of this with a scatterplot (with regression lines) between t
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{11-ANCOVA_files/figure-latex/unnamed-chunk-89-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{11-ANCOVA_files/figure-latex/unnamed-chunk-89-1.pdf}}
 
 The plot looks a little funny. This is likely because there are no values below 3(ish) for ANOVA when courses were re-centered. Although we are looking for a linear relationship, the angled lines suggest there could be an interaction effect. The previous lesson (when we included all three courses {[}ANOVA, psychometrics, multivariate{]}) showed that there was. Spoiler alert -- mixed design ANOVA is a better analysis for this question, but the data does allow me (statistically) to use it for a homework demonstration.
 
@@ -21130,6 +21223,7 @@ There was a significant effect of the evaluation of socially responsive pedagogy
 
 In the case of ANCOVA, a table that compares unadjusted and covariate-adjusted means can be helpful. The lesson contains some script to export data. I will create a table to demonstrate how this might work:
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}l@{}}
 \toprule\noalign{}
 Table 1 \\
@@ -21139,7 +21233,9 @@ Table 1 \\
 \endlastfoot
 Unadjusted and Covariate-Adjusted Descriptive Statistics \\
 \end{longtable}
+}
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}lcc@{}}
 \toprule\noalign{}
 Centering & Unadjusted & Covariate-Adjusted \\
@@ -21148,7 +21244,9 @@ Centering & Unadjusted & Covariate-Adjusted \\
 \bottomrule\noalign{}
 \endlastfoot
 \end{longtable}
+}
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}lcccc@{}}
 \toprule\noalign{}
 & \emph{M} & \emph{SD} & \emph{EMM} & \emph{SE} \\
@@ -21159,6 +21257,7 @@ Centering & Unadjusted & Covariate-Adjusted \\
 Pre-centered & 4.381277 & 0.633 & 4.381639 & 0.067 \\
 Re-centered & 4.732143 & 0.425 & 4.731534 & 0.086 \\
 \end{longtable}
+}
 
 And now a figure:
 
@@ -21172,7 +21271,7 @@ And now a figure:
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{11-ANCOVA_files/figure-latex/unnamed-chunk-100-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{11-ANCOVA_files/figure-latex/unnamed-chunk-100-1.pdf}}
 
 \chapter*{CORRELATION \& REGRESSION}\label{correlation-regression}
 
@@ -21286,7 +21385,7 @@ i Use the conflicted package (<http://conflicted.r-lib.org/>) to force all confl
 
 Correlation is a fundamental concept in statistics that measures the strength and direction of the linear relationship between two variables. It is essential for understanding how changes in one variable are associated with changes in another. Correlation coefficients, typically ranging from -1 to 1, quantify these relationships, with values closer to the extremes indicating stronger associations. Understanding correlation is crucial for analyzing data and making informed decisions based on statistical relationships.
 
-\includegraphics{20-Correlation_files/figure-latex/unnamed-chunk-4-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{20-Correlation_files/figure-latex/unnamed-chunk-4-1.pdf}}
 
 Correlations are defined by two main properties: \textbf{strength} and \textbf{direction}. The strength is the magnitude or absolute value of the correlation, and the direction is the sign (positive or negative). The strength determines how close the cluster of points fall on the graph, and the direction determines whether whether as one variable increases, the other variable will increase (positive) or decrease (negative).
 
@@ -21308,7 +21407,7 @@ The following is a workflow for choosing the proper type of correlation test.
 
 \begin{figure}
 \centering
-\includegraphics{images/Correlation/CorrelationFlowchart.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={A colorful image of a workflow for choosing the correct type of correlation}]{images/Correlation/CorrelationFlowchart.jpg}}
 \caption{A colorful image of a workflow for choosing the correct type of correlation}
 \end{figure}
 
@@ -21341,7 +21440,7 @@ If the data meets the assumptions associated with the research design (e.g., con
 
 The main assumption is that the proper type of correlation is reported depending on the type of variables included. The other assumption of a correlation is that the relationship between the variables is linear, because correlations do a poor job of describing nonlinear trends. A parabolic trend could have a correlation close to 0, even though graphing the points would show a clear relationship between the two.
 
-\includegraphics{20-Correlation_files/figure-latex/unnamed-chunk-5-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{20-Correlation_files/figure-latex/unnamed-chunk-5-1.pdf}}
 
 \section{Research Vignette}\label{research-vignette-9}
 
@@ -21564,7 +21663,7 @@ While there are several lines of code, they are all connected and can only be ru
 `geom_smooth()` using formula = 'y ~ x'
 \end{verbatim}
 
-\includegraphics{20-Correlation_files/figure-latex/unnamed-chunk-12-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{20-Correlation_files/figure-latex/unnamed-chunk-12-1.pdf}}
 
 \section{\texorpdfstring{Working Pearson's \emph{r} (by hand)}{Working Pearson's r (by hand)}}\label{working-pearsons-r-by-hand}
 
@@ -21920,7 +22019,7 @@ A correlation coefficient is an effect size. The agreed upon (yet arbitrary) gui
 
 \begin{figure}
 \centering
-\includegraphics{images/Correlation/CorrelationFlowchart.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={The workflow for choosing a type of correlation}]{images/Correlation/CorrelationFlowchart.jpg}}
 \caption{The workflow for choosing a type of correlation}
 \end{figure}
 
@@ -22149,7 +22248,7 @@ The figure we created earlier in the lesson would be sufficient for a journal ar
 `geom_smooth()` using formula = 'y ~ x'
 \end{verbatim}
 
-\includegraphics{20-Correlation_files/figure-latex/unnamed-chunk-27-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{20-Correlation_files/figure-latex/unnamed-chunk-27-1.pdf}}
 
 \section{\texorpdfstring{Power for Pearson's \(r\) correlations}{Power for Pearson's r correlations}}\label{power-for-pearsons-r-correlations}
 
@@ -22281,10 +22380,11 @@ Using data for which you have permission and access (e.g., IRB approved data you
 
 Regardless which option(s) you chose, use the elements in the grading rubric to guide you through the practice.
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5278}}
-  >{\centering\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2361}}
-  >{\centering\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2361}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5278}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2361}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2361}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Assignment Component
@@ -22306,11 +22406,13 @@ Points Earned
 7. Explanation to grader & 5 & \_\_\_\_\_ \\
 \textbf{Totals} & 35 & \_\_\_\_\_ \\
 \end{longtable}
+}
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5342}}
-  >{\centering\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2329}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2329}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5342}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2329}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2329}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Hand Calculations
@@ -22334,6 +22436,7 @@ Points Earned
 9. Assemble results into a statistical string & 4 & \_\_\_\_\_ \\
 \textbf{Totals} & 28 & \_\_\_\_\_ \\
 \end{longtable}
+}
 
 \chapter*{APPENDICES}\label{appendices}
 
@@ -22495,7 +22598,7 @@ This is our place on the ANOVA workflow.
 
 \begin{figure}
 \centering
-\includegraphics{images/factorial/WrkFlw_IntORTH.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Image our place in the Two-Way ANOVA Workflow -- analysis of simple main effects of factor A within levels of factor B with orthogonal contrasts}]{images/factorial/WrkFlw_IntORTH.jpg}}
 \caption{Image our place in the Two-Way ANOVA Workflow -- analysis of simple main effects of factor A within levels of factor B with orthogonal contrasts}
 \end{figure}
 
@@ -22727,7 +22830,7 @@ I am not aware of an integration of packages that would represent this type of o
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{32-moReTwoWay_files/figure-latex/unnamed-chunk-15-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{32-moReTwoWay_files/figure-latex/unnamed-chunk-15-1.pdf}}
 
 \section{Analysis of Simple Main Effects with a Polynomial Trend}\label{analysis-of-simple-main-effects-with-a-polynomial-trend}
 
@@ -22739,7 +22842,7 @@ Here is where we are in the workflow:
 
 \begin{figure}
 \centering
-\includegraphics{images/factorial/WrkFlw_Poly.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Image our place in the Two-Way ANOVA Workflow.}]{images/factorial/WrkFlw_Poly.jpg}}
 \caption{Image our place in the Two-Way ANOVA Workflow.}
 \end{figure}
 
@@ -22844,7 +22947,7 @@ The figure we have been using would be appropriate to illustrate the significant
 \end{Highlighting}
 \end{Shaded}
 
-\includegraphics{32-moReTwoWay_files/figure-latex/unnamed-chunk-19-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{32-moReTwoWay_files/figure-latex/unnamed-chunk-19-1.pdf}}
 
 \section{All Possible Post Hoc Comparisons}\label{all-possible-post-hoc-comparisons}
 
@@ -22854,7 +22957,7 @@ The figure shows our place on the Two-Way ANOVA Workflow.
 
 \begin{figure}
 \centering
-\includegraphics{images/factorial/WrkFlw_IntPH.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Image our place in the Two-Way ANOVA Workflow.}]{images/factorial/WrkFlw_IntPH.jpg}}
 \caption{Image our place in the Two-Way ANOVA Workflow.}
 \end{figure}
 
@@ -23016,7 +23119,7 @@ In Excel, I would sort my results by their \emph{p} values (low to high) and con
 
 \begin{figure}
 \centering
-\includegraphics{images/factorial/Holmsequential.jpg}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Image of the results of the Holms sequential Bonferroni.}]{images/factorial/Holmsequential.jpg}}
 \caption{Image of the results of the Holms sequential Bonferroni.}
 \end{figure}
 
@@ -23062,7 +23165,7 @@ This is only seven sets of comparisons and would considerably reduce the alpha:
 
 Below I have greyed-out the comparisons that are less interesting to me and left the seven that are my focal interest. I have highlighted in green the two comparisons that are statistically significant based on the Holms' sequential criteria. In this case, it does not make any difference in our interpretation of these focal predictors.
 
-\includegraphics{images/factorial/HolmsSelect.jpg} Given that my ``tinkering around'' analysis resembles the results of the simple main effects analyses in the \hyperref[between]{factorial lessonn}, I will not write this up as an APA style results section, but rather offer this is as a set of tools when you would like to explore the data in an atheoretical manner.
+\pandocbounded{\includegraphics[keepaspectratio,alt={Image of the results of the Holms sequential Bonferroni.}]{images/factorial/HolmsSelect.jpg}} Given that my ``tinkering around'' analysis resembles the results of the simple main effects analyses in the \hyperref[between]{factorial lessonn}, I will not write this up as an APA style results section, but rather offer this is as a set of tools when you would like to explore the data in an atheoretical manner.
 
 \chapter{One-Way Repeated Measures with a Multivariate Approach}\label{one-way-repeated-measures-with-a-multivariate-approach}
 
@@ -23329,6 +23432,6 @@ As noted several times, because of its relative ease-of-use, the relevance of in
 \chapter*{REFERENCES}\label{refs}
 
 
-  \bibliography{STATSnMETH.bib}
+\bibliography{ReCenteringCites.bib}
 
 \end{document}

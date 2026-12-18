@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>Chapter 9 One-Way Repeated Measures ANOVA | ReCentering Psych Stats</title>
   <meta name="description" content="Chapter 9 One-Way Repeated Measures ANOVA | ReCentering Psych Stats is an open education resource for teaching statistics with the open-source program, R, in a socially and culturally responsive manner. The series provides workflows and worked examples in R and each statistic is accompanied by an example APA style presentation of results. A core focus of the ReCentering series is simulated data from published articles that focus on issues of social justice and are, themselves, conducted in a socially responsive manner." />
-  <meta name="generator" content="bookdown 0.39 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.42 and GitBook 2.6.7" />
 
   <meta property="og:title" content="Chapter 9 One-Way Repeated Measures ANOVA | ReCentering Psych Stats" />
   <meta property="og:type" content="book" />
@@ -54,8 +54,9 @@
 
 
 <style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -165,6 +166,7 @@ div.csl-indent {
 <li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>BOOK COVER</a></li>
 <li class="chapter" data-level="" data-path="preface.html"><a href="preface.html"><i class="fa fa-check"></i>PREFACE</a>
 <ul>
+<li class="chapter" data-level="" data-path="preface.html"><a href="preface.html#ai-disclosure-statement"><i class="fa fa-check"></i>AI Disclosure Statement</a></li>
 <li class="chapter" data-level="" data-path="preface.html"><a href="preface.html#copyright-with-open-access"><i class="fa fa-check"></i>Copyright with Open Access</a></li>
 </ul></li>
 <li class="chapter" data-level="" data-path="acknowledgements.html"><a href="acknowledgements.html"><i class="fa fa-check"></i>ACKNOWLEDGEMENTS</a></li>
@@ -1517,59 +1519,59 @@ URL: http://psychstat.org/rmanova</code></pre>
 <col width="19%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th align="left">Assignment Component</th>
 <th align="center">Points Possible</th>
 <th align="center">Points Earned</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td align="left">1. Narrate the research vignette, describing the IV and DV. The data you analyze should have at least 3 levels in the independent variable; at least one of the attempted problems should have a significant omnibus test so that follow-up is required)</td>
 <td align="center">5</td>
 <td align="center">_____</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">2. Check and, if needed, format data</td>
 <td align="center">5</td>
 <td align="center">_____</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">3. Evaluate statistical assumptions</td>
 <td align="center">5</td>
 <td align="center">_____</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">4. Conduct omnibus ANOVA (w effect size)</td>
 <td align="center">5</td>
 <td align="center">_____</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">5. Conduct all possible pairwise comparisons (like in the lecture)</td>
 <td align="center">5</td>
 <td align="center">_____</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">6. Describe approach for managing Type I error</td>
 <td align="center">5</td>
 <td align="center">_____</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">7. APA style results with figure</td>
 <td align="center">5</td>
 <td align="center">_____</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">8. Conduct power analyses to determine the power of the current study and a recommended sample size.</td>
 <td align="center">5</td>
 <td align="center">_____</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">9. Explanation to grader</td>
 <td align="center">5</td>
 <td align="center">_____</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left"><strong>Totals</strong></td>
 <td align="center">40</td>
 <td align="center">_____</td>
@@ -1583,54 +1585,54 @@ URL: http://psychstat.org/rmanova</code></pre>
 <col width="20%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th align="left">Hand Calculations</th>
 <th align="center">Points Possible</th>
 <th align="left">Points Earned</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td align="left">1. Calculate sums of squares total (SST) for the omnibus ANOVA. Steps in this calculation must include calculating a grand mean and creating variables representing the mean deviation and mean deviation squared.</td>
 <td align="center">4</td>
 <td align="left">_____</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">2. Calculate the sums of squares within (SSW) for the omnibus ANOVA. A necessary step in this equation is to calculate the variance for each case (student).</td>
 <td align="center">4</td>
 <td align="left">_____</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">3. Calculate sums of squares model (SSM) for for the effect of time (or repeated measures).</td>
 <td align="center">4</td>
 <td align="left">_____</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">4. Calculate sums of squares residual (SSR).</td>
 <td align="center">4</td>
 <td align="left">_____</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">5. Calculate the sums of squares between (SSB).</td>
 <td align="center">4</td>
 <td align="left">_____</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">6. Create a source table that includes the sums of squares, degrees of freedom, mean squares, <em>F</em> values, and <em>F</em> critical values</td>
 <td align="center">8</td>
 <td align="left">_____</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">6. Are the <em>F</em>-tests statistically significant? Why or why not?</td>
 <td align="center">2</td>
 <td align="left">_____</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">7. Assemble the results into a statistical strings</td>
 <td align="center">4</td>
 <td align="left">_____</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left"><strong>Totals</strong></td>
 <td align="center">26</td>
 <td align="left">_____</td>
@@ -2121,7 +2123,7 @@ TradPed3   2.6 -1.315    1.306 0.080</code></pre>
 <h4>Create a source table that includes the sums of squares, degrees of freedom, mean squares, <em>F</em> values, and <em>F</em> critical values<a href="Repeated.html#create-a-source-table-that-includes-the-sums-of-squares-degrees-of-freedom-mean-squares-f-values-and-f-critical-values-1" class="anchor-section" aria-label="Anchor link to header"></a></h4>
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th align="left">One Way Repeated Measures ANOVA Source Table</th>
 </tr>
 </thead>
@@ -2138,7 +2140,7 @@ TradPed3   2.6 -1.315    1.306 0.080</code></pre>
 <col width="12%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th align="left">Source</th>
 <th align="left">SS</th>
 <th align="left">df</th>
@@ -2148,7 +2150,7 @@ TradPed3   2.6 -1.315    1.306 0.080</code></pre>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td align="left">Within</td>
 <td align="left">36.895</td>
 <td align="left">(N-k) = 67</td>
@@ -2156,7 +2158,7 @@ TradPed3   2.6 -1.315    1.306 0.080</code></pre>
 <td align="left"></td>
 <td align="left"></td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">Model</td>
 <td align="left">1.4601</td>
 <td align="left">(k-1) = 2</td>
@@ -2164,7 +2166,7 @@ TradPed3   2.6 -1.315    1.306 0.080</code></pre>
 <td align="left">1.3391</td>
 <td align="left">3.138</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">Residual</td>
 <td align="left">35.435</td>
 <td align="left">(dfw - dfm) = 65</td>
@@ -2172,7 +2174,7 @@ TradPed3   2.6 -1.315    1.306 0.080</code></pre>
 <td align="left"></td>
 <td align="left"></td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">Between</td>
 <td align="left">68.4794</td>
 <td align="left">(N-1) = 69</td>
@@ -2180,7 +2182,7 @@ TradPed3   2.6 -1.315    1.306 0.080</code></pre>
 <td align="left"></td>
 <td align="left"></td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">Total</td>
 <td align="left">103.9144</td>
 <td align="left">(cells-1) = 209</td>

@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>Chapter 1 Introduction | ReCentering Psych Stats</title>
   <meta name="description" content="Chapter 1 Introduction | ReCentering Psych Stats is an open education resource for teaching statistics with the open-source program, R, in a socially and culturally responsive manner. The series provides workflows and worked examples in R and each statistic is accompanied by an example APA style presentation of results. A core focus of the ReCentering series is simulated data from published articles that focus on issues of social justice and are, themselves, conducted in a socially responsive manner." />
-  <meta name="generator" content="bookdown 0.39 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.42 and GitBook 2.6.7" />
 
   <meta property="og:title" content="Chapter 1 Introduction | ReCentering Psych Stats" />
   <meta property="og:type" content="book" />
@@ -54,8 +54,9 @@
 
 
 <style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -165,6 +166,7 @@ div.csl-indent {
 <li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>BOOK COVER</a></li>
 <li class="chapter" data-level="" data-path="preface.html"><a href="preface.html"><i class="fa fa-check"></i>PREFACE</a>
 <ul>
+<li class="chapter" data-level="" data-path="preface.html"><a href="preface.html#ai-disclosure-statement"><i class="fa fa-check"></i>AI Disclosure Statement</a></li>
 <li class="chapter" data-level="" data-path="preface.html"><a href="preface.html#copyright-with-open-access"><i class="fa fa-check"></i>Copyright with Open Access</a></li>
 </ul></li>
 <li class="chapter" data-level="" data-path="acknowledgements.html"><a href="acknowledgements.html"><i class="fa fa-check"></i>ACKNOWLEDGEMENTS</a></li>
@@ -806,7 +808,7 @@ div.csl-indent {
 <h2><span class="header-section-number">1.4</span> When Code Fails<a href="ReCintro.html#when-code-fails" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>R code changes frequently and without notice. We generally discover changes in packages and code, every few months, when we update R Studio, R, and R packages. As soon as feasible, we jump into the ReCentering OERs to test and fix code. This means that you may encounter code failures before we discover or fix them.</p>
 <p>Updating the screencasted lectures often occurs much later. If there is a discrepancy between the screencasted lectures and the code, the code is more current.</p>
-<p>If you discover errors, please e-mail them to <a href="mailto:recenterpsychstats@gmail.com" class="email">recenterpsychstats@gmail.com</a>.</p>
+<p>If you discover errors, please e-mail them to <a href="recenterpsychstats@gmail.com">recenterpsychstats@gmail.com</a>.</p>
 </div>
 <div id="introduction-to-the-data-set-used-for-homeworked-examples" class="section level2 hasAnchor" number="1.5">
 <h2><span class="header-section-number">1.5</span> Introduction to the Data Set Used for Homeworked Examples<a href="ReCintro.html#introduction-to-the-data-set-used-for-homeworked-examples" class="anchor-section" aria-label="Anchor link to header"></a></h2>
@@ -833,59 +835,59 @@ div.csl-indent {
 <col width="26%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th align="left">Variable</th>
 <th align="left">Definition or Description</th>
 <th align="left">Scaling</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td align="left">deID</td>
 <td align="left">Anonymized identification for each student Each student could contribute up to three course evaluations</td>
 <td align="left">Nominal/factor</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">CourseID</td>
 <td align="left">Unique number for each course taught (i.e., ANOVA has unique numbers across department and year).</td>
 <td align="left">Nominal/factor</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">Dept</td>
 <td align="left">CPY (Clinical Psychology), ORG (Industrial Organizational Psychology)</td>
 <td align="left">Nominal/factor</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">Course</td>
 <td align="left">ANOVA (analysis of variance), Multivariate (multivariate modeling), Psychometrics (psychometrics/theory of test construction), taught in that order</td>
 <td align="left">Nominal/factor</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">StatsPkg</td>
 <td align="left">SPSS, R</td>
 <td align="left">Nominal/factor</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">Centering</td>
 <td align="left">Pre (before explicit recentering), Re (included explicit recentering)</td>
 <td align="left">Nominal/factor</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">Year</td>
 <td align="left">Calendar year in which the course was taught</td>
 <td align="left">Calendrical time</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">Quarter</td>
 <td align="left">Academic term in which course was taught (fall, winter, spring)</td>
 <td align="left">Nominal/factor</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">ProgramYear</td>
 <td align="left">A potential confound to the study. During the changes from SPSS to R and the explicit recentering, the program was also moving the stats sequence from the second to the first year of the doctoral program. First = course taken during first year; Second = course taken during second year; Transition = course taken during the transition period.</td>
 <td align="left">Nominal/factor</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">SPFC.Decolonize.Opt.Out</td>
 <td align="left">Students were given the opportunity to exclude their data from analysis. Such data was removed prior to any analysis and not included in this set.</td>
 <td align="left">Character</td>
@@ -899,101 +901,101 @@ div.csl-indent {
 <col width="80%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th align="left">Variable</th>
 <th align="left">Complete Item</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td align="left">IncrInterest</td>
 <td align="left">My interest in the subject matter increased over the span of the course.</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">IncrUnderstanding</td>
 <td align="left">My understanding of the subject matter increased over the span of the course.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">ValObjectives</td>
 <td align="left">This course has objectives that are valuable in furthering my education.</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">ApprAssignments</td>
 <td align="left">This course has had an appropriate workload, given the course objectives.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">EffectiveAnswers</td>
 <td align="left">The instructor has effectively answered student questions.</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">Respectful</td>
 <td align="left">The instructor has shown respect to students.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">ClearResponsibilities</td>
 <td align="left">The instructor has made student responsibilities clear.</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">Feedback</td>
 <td align="left">The instructor has provided feedback to me about my learning progress.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">OvInstructor</td>
 <td align="left">My overall rating of this instructor for this course is:</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">MultPerspectives</td>
 <td align="left">The instructor has helped students consider issues from multiple perspectives, where applicable.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">OvCourse</td>
 <td align="left">My overall rating of the course content is:</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">InclsvClssrm</td>
 <td align="left">The instructor has been intentional in fostering an inclusive classroom for students with diverse backgrounds and abilities.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">DEIintegration</td>
 <td align="left">The instructor has, when appropriate, discussed the relationships between race/ethnicity/culture and course content.</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">ClearPresentation</td>
 <td align="left">The instructor has presented course material clearly.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">ApprWorkload</td>
 <td align="left">This course has had an appropriate workload, given the course objectives.</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">MyContribution</td>
 <td align="left">My overall rating of my contribution in this course is:</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">InspiredInterest</td>
 <td align="left">The instructor has inspired student interest in the subject matter of this course.</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">Faith</td>
 <td align="left">The instructor has, when appropriate, discussed the relationship between the Christian faith and course content.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">EquitableEval</td>
 <td align="left">The instructor used methods of evaluating student course work that were equitable.</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">ClearOrganization</td>
 <td align="left">This course has had a clear overall organization.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">RegPrepare</td>
 <td align="left">I regularly read, reviewed, visited/logged on, or completed assigned readings and tasks.</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">EffectiveLearning</td>
 <td align="left">This course has consisted of course activities/tasks that were effective in helping me learn (e.g., discussions, readings, assignments, labs, or other activities).</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">AccessibleInstructor</td>
 <td align="left">The instructor has been accessible (e.g., discussion sessions, virtual office hours, phone, chat, email, online forum or conference, etc.).</td>
 </tr>

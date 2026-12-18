@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>Chapter 6 Paired Samples t-test | ReCentering Psych Stats</title>
   <meta name="description" content="Chapter 6 Paired Samples t-test | ReCentering Psych Stats is an open education resource for teaching statistics with the open-source program, R, in a socially and culturally responsive manner. The series provides workflows and worked examples in R and each statistic is accompanied by an example APA style presentation of results. A core focus of the ReCentering series is simulated data from published articles that focus on issues of social justice and are, themselves, conducted in a socially responsive manner." />
-  <meta name="generator" content="bookdown 0.39 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.42 and GitBook 2.6.7" />
 
   <meta property="og:title" content="Chapter 6 Paired Samples t-test | ReCentering Psych Stats" />
   <meta property="og:type" content="book" />
@@ -54,8 +54,9 @@
 
 
 <style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -165,6 +166,7 @@ div.csl-indent {
 <li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>BOOK COVER</a></li>
 <li class="chapter" data-level="" data-path="preface.html"><a href="preface.html"><i class="fa fa-check"></i>PREFACE</a>
 <ul>
+<li class="chapter" data-level="" data-path="preface.html"><a href="preface.html#ai-disclosure-statement"><i class="fa fa-check"></i>AI Disclosure Statement</a></li>
 <li class="chapter" data-level="" data-path="preface.html"><a href="preface.html#copyright-with-open-access"><i class="fa fa-check"></i>Copyright with Open Access</a></li>
 </ul></li>
 <li class="chapter" data-level="" data-path="acknowledgements.html"><a href="acknowledgements.html"><i class="fa fa-check"></i>ACKNOWLEDGEMENTS</a></li>
@@ -860,7 +862,7 @@ Although these types of research design and analyses are quite handy, they have 
 <p>Because each physician saw a pair of patients (i.e., one Black patient and one White patient), the researchers utilized a paired samples, or dependent <em>t</em>-test. This statistical choice was consistent with the element of the research design that controlled for physician effects through matching patients on critical characteristics. Below are the primary findings of the study.</p>
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th align="left"></th>
 <th align="left">Black Patients</th>
 <th align="left">White Patients</th>
@@ -868,19 +870,19 @@ Although these types of research design and analyses are quite handy, they have 
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td align="left">Category</td>
 <td align="left"><em>Mean</em>(<em>SD</em>)</td>
 <td align="left"><em>Mean</em>(<em>SD</em>)</td>
 <td align="left"><em>p</em>-value</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">Verbal skill score (range 0 - 27)</td>
 <td align="left">8.37(3.36)</td>
 <td align="left">8.41(3.21)</td>
 <td align="left">0.958</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">Nonverbal skill score (range 0 - 5)</td>
 <td align="left">2.68(.84)</td>
 <td align="left">2.93(.77)</td>
@@ -1376,49 +1378,49 @@ NOTE: n is number of *pairs*</code></pre>
 <col width="19%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th align="left">Assignment Component</th>
 <th align="center">Points Possible</th>
 <th align="center">Points Earned</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td align="left">1. Narrate the research vignette, describing the variables and their role in the analysis</td>
 <td align="center">5</td>
 <td align="center">_____</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">2. Simulate (or import) and format data</td>
 <td align="center">5</td>
 <td align="center">_____</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">3. Evaluate statistical assumptions</td>
 <td align="center">5</td>
 <td align="center">_____</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">4. Conduct a paired samples <em>t</em>-test (with an effect size &amp; 95%CIs)</td>
 <td align="center">5</td>
 <td align="center">_____</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">5. APA style results with table(s) and figure</td>
 <td align="center">5</td>
 <td align="center">_____</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">6. Conduct power analyses to determine the power of the current study and a recommended sample size</td>
 <td align="center">5</td>
 <td align="center">_____</td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">7. Explanation to grader</td>
 <td align="center">5</td>
 <td align="center">_____</td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left"><strong>Totals</strong></td>
 <td align="center">35</td>
 <td align="center">_____</td>
@@ -1432,64 +1434,64 @@ NOTE: n is number of *pairs*</code></pre>
 <col width="20%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th align="left">Hand Calculations</th>
 <th align="center">Points Poss</th>
 <th align="left">Points Earned</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td align="left">1. Using traditional NHST (null hypothesis testing language), state your null and alternative hypotheses</td>
 <td align="center">2</td>
 <td align="left"></td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">2. Using an R package or functions in base R (and with data in the “wide” format), calculate the <em>difference</em> score between the two observations of the dependent variable</td>
 <td align="center">2</td>
 <td align="left"></td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">3. Obtain the mean and standard deviation of the <em>difference</em> score</td>
 <td align="center">2</td>
 <td align="left"></td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">4. Calculate the paired samples <em>t</em>-test</td>
 <td align="center">4</td>
 <td align="left"></td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">5. Identify the degrees of freedom associated with your paired samples <em>t</em>-test</td>
 <td align="center">2</td>
 <td align="left"></td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">6. Locate the test critical value for your paired samples <em>t</em>-test</td>
 <td align="center">2</td>
 <td align="left"></td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">7. Is the paired samples <em>t</em>-test statistically significant? Why or why not?</td>
 <td align="center">2</td>
 <td align="left"></td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">8. What is the confidence interval around the mean difference?</td>
 <td align="center">4</td>
 <td align="left"></td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left">9. Calculate the effect size (i.e., Cohen’s <em>d</em> associated with your paired samples <em>t</em>-test</td>
 <td align="center">4</td>
 <td align="left"></td>
 </tr>
-<tr class="even">
+<tr>
 <td align="left">10. Assemble the results into a statistical string</td>
 <td align="center">4</td>
 <td align="left"></td>
 </tr>
-<tr class="odd">
+<tr>
 <td align="left"><strong>Totals* </strong></td>
 <td align="center">28</td>
 <td align="left"></td>
